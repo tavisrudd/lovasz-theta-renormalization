@@ -43,7 +43,7 @@ function createGuide($, element, jump, root) {
       'Pentagon cusps at 5/2',
       'exact evaluation',
       'At the pentagon ratio \\(5/2\\), \\(T(5/2)=\\vartheta(C_5)=\\sqrt{5}\\). Approaching from the left gives a vertical cusp \\(T(5/2)-T(5/2-h)\\asymp h^{3/5}\\); approaching from the right gives a flat cusp \\(T(5/2+h)-T(5/2)\\asymp h^{7/5}\\).',
-      'In general, every reduced rational \\(a/c>2\\) has exponents \\(1-2/a\\) on the left and \\(1+2/a\\) on the right, yet the global Farey secant theorem proves \\(T\\) is differentiable at almost every irrational with \\(T'(x)=2G(x)\\).',
+      'In general, every reduced rational \\(a/c>2\\) has exponents \\(1-2/a\\) on the left and \\(1+2/a\\) on the right, yet the global Farey secant theorem proves \\(T\\) is differentiable at almost every irrational with \\(T\'(x)=2G(x)\\).',
       'prop:divisor'
     ]
   };
