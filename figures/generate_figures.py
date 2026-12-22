@@ -167,8 +167,8 @@ def fig2_pentagon_cusps():
         dR.append(TB_exact(pR, bR)[0] - T0)
     hL, dL, hR, dR = map(np.array, (hL, dL, hR, dR))
     hs = np.geomspace(min(hL.min(), hR.min()), max(hL.max(), hR.max()), 120)
-    envL = (2.0 / 0.6) * G0 * Lambda(-0.2) * (2.0 * hs) ** 0.6 / 2.0
-    envR = (2.0 / 1.4) * G0 * Lambda(+0.2) * (2.0 * hs) ** 1.4 / 2.0
+    envL = (2.0 / 0.6) * B0 * Lambda(-0.2) * (4.0 * hs) ** 0.6
+    envR = (2.0 / 1.4) * B0 * Lambda(+0.2) * (4.0 * hs) ** 1.4
 
     # Also 7/3 (a=7, exponents 5/7 and 9/7)
     T7, _ = TB_exact(7, 3)
