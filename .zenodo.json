@@ -1,0 +1,30 @@
+{
+  "title": "Arithmetic Renormalization of Lovász Theta: Sudler Products, Multiplicative Wilton Theory, and Modular Reciprocity",
+  "description": "We establish a global arithmetic regularity theory for the continuous extension T(r) of the Lovász theta number of cycle powers on [2, infinity), showing that T is a nonlinear multiplicative deformation of Balazard-Martin's divisor Fourier series. We prove a uniform O(a/p^2) Farey-neighbor transfer theorem and an explicit uniform single-Sudler reciprocity law, derive a multiplicative Wilton decomposition with a complex Brjuno second renormalization whose residual C is globally continuous on (2, infinity), construct a canonically normalized invariant Q_* with globally continuous PGL_2(Z) transformation defects, classify arbitrary-approach differentiability of T completely (including asymmetric super-Liouville obstructions), prove bi-absolute continuity on [2, infinity) with sharp two-sided Sobolev thresholds and pointwise scaling exponent 1 at every irrational, analyze the complementary pure-jump Sudler staircase R(x), and transfer Yampolsky's Turing-degree classification to the finite derivatives of T.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "Lovasz theta",
+    "cycle powers",
+    "Sudler products",
+    "Wilton function",
+    "Brjuno function",
+    "complex Brjuno function",
+    "quantum modular forms",
+    "Farey transfer",
+    "continued fractions",
+    "Sobolev regularity",
+    "multifractal analysis",
+    "computable analysis"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

@@ -1,0 +1,4 @@
+/* Theme-aware overrides for vector PDF crops in Atlas and Carbon themes. */
+svg {
+  background: transparent;
+}

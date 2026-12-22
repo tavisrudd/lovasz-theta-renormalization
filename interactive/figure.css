@@ -1,0 +1,20 @@
+.book .ltr-guide #guideTitle,body:not(.book) .ltr-guide #text h3{display:none}
+.ltr-guide .chapters{gap:.45em 1.45em;flex-wrap:wrap}
+.ltr-guide #text h3{margin:.55em 0}
+.ltr-guide #text p{margin:.7em 0}
+.ltr-guide #model svg{display:block;width:100%;max-width:26rem;margin:.35em auto;fill:var(--ink);text-anchor:middle;font:var(--svg) 'STIX Two Text',serif}
+.ltr-guide #model text[data-symbol]:hover{fill:var(--rust)}
+.ltr-guide #choices{display:flex;flex-wrap:wrap;gap:.25em .9em;justify-content:center;align-items:center}
+.ltr-guide #choices button{padding:.35em .15em;min-width:2em;min-height:40px;color:var(--blue);border-bottom:2px solid transparent}
+.ltr-guide #choices button[aria-pressed=true]{border-color:var(--rust);color:var(--ink)}
+.ltr-guide #choices label.track{display:flex;gap:.6em;width:100%;align-items:center;text-transform:none;color:var(--ink);font:var(--fs) 'STIX Two Text',serif;letter-spacing:normal}
+.ltr-guide #choices input{min-width:0;flex:1;accent-color:var(--rust);height:38px}
+.ltr-guide #choices output{min-width:3em;text-align:right;color:var(--blue)}
+.ltr-guide #caption{font-size:var(--fs-note);line-height:1.45;min-height:3.5em}
+.ltr-guide .ltr-sums{width:100%;border-collapse:collapse;margin:.2em 0 .5em;font-size:var(--fs);font-variant-numeric:tabular-nums}
+.ltr-guide .ltr-sums caption{text-align:left;color:var(--muted);font-style:italic;padding-bottom:.2em}
+.ltr-guide .ltr-sums :is(th,td){padding:.18em 0;font-weight:400;text-align:left;border:0}
+.ltr-guide .ltr-sums td+td{text-align:right;color:var(--blue)}
+.ltr-guide .ltr-sums .accent :is(th,td){border-top:1px solid var(--rule)}
+.ltr-guide .ltr-sums .accent td+td{color:var(--rust)}
+.ltr-guide #text .katex{font-size:1.04em}

@@ -1,0 +1,76 @@
+{
+  "fig:divisor-collapse": {
+    "kind": "svg",
+    "number": 1,
+    "clip": [80, 76, 514, 282],
+    "alt": "Two panels showing (a) the collapse of E_n(y) = n(n+y-T(n+y)) at n=3,8,30 onto the divisor Fourier series E(y) = 2(phi_2(0)-phi_2(y)), and (b) the normalized Fourier spectrum pi^2 m^2 |E_hat_25(m)| matching the integer divisor counts d(m).",
+    "file": "fig1-divisor-collapse.svg",
+    "stylesheet": "drawings.css",
+    "symbols": {
+      "En\\(y\\)": ["sec:intro", "E_n"],
+      "E\\(y\\)": ["sec:intro", "D_0"],
+      "d\\(m\\)": ["sec:intro", "d"]
+    }
+  },
+  "fig:pentagon-cusps": {
+    "kind": "svg",
+    "number": 2,
+    "clip": [84, 76, 510, 290],
+    "alt": "Two panels showing (a) the asymmetric kink of T(r) at the pentagon point (5/2, sqrt(5)), and (b) log-log cusp scaling h^{3/5} vs h^{7/5} at 5/2 alongside h^{5/7} vs h^{9/7} at 7/3.",
+    "file": "fig2-pentagon-cusps.svg",
+    "stylesheet": "drawings.css",
+    "symbols": {
+      "T\\(r\\)": ["paper-start", "T"],
+      "C5": ["sec:intro", "C_5"]
+    }
+  },
+  "fig:transfer-collapse": {
+    "kind": "svg",
+    "number": 3,
+    "clip": [84, 76, 510, 275],
+    "alt": "Two panels showing (a) normalized G_tilde transfer error collapsing onto +-pi^2/18 and (b) single-Sudler reciprocity error collapsing onto +-pi^2/36 across D = p/a in [1, 12].",
+    "file": "fig3-transfer-collapse.svg",
+    "stylesheet": "drawings.css",
+    "symbols": {
+      "p/a": ["paper-start", "D"]
+    }
+  },
+  "fig:theta-vs-staircase": {
+    "kind": "svg",
+    "number": 4,
+    "clip": [84, 76, 510, 385],
+    "alt": "Four panels comparing absolutely continuous T(x) and purely atomic Sudler staircase R(x) on [2, 3], with their normalized Peano endpoint scaling (T(2+h)-2)/h^2 -> pi^2/8 and (R(2+h^+)-1)/h^2 -> pi^2/24.",
+    "file": "fig4-theta-vs-staircase.svg",
+    "stylesheet": "drawings.css",
+    "symbols": {
+      "T\\(x\\)": ["paper-start", "T"],
+      "R\\(x\\)": ["paper-start", "R"]
+    }
+  },
+  "fig:subtractions": {
+    "kind": "svg",
+    "number": 5,
+    "clip": [97, 76, 497, 489],
+    "alt": "Four vertically aligned plots on [2.15, 2.95] showing successive singularity subtractions: raw log G(x), A_Wilton(x), complex-Brjuno-renormalized A_ren(x), and globally continuous C(x).",
+    "file": "fig5-subtractions.svg",
+    "stylesheet": "drawings.css",
+    "symbols": {
+      "AWilton": ["paper-start", "A_{\\mathrm{Wilton}}"],
+      "Aren": ["sec:wilton-pgl2", "A_{\\mathrm{ren}}"],
+      "C\\(x\\)": ["paper-start", "C"],
+      "G\\(x\\)": ["paper-start", "G"],
+      "J3\\(a\\)": ["sec:intro", "J_3"]
+    }
+  },
+  "fig:pgl2-defect": {
+    "kind": "svg",
+    "number": 6,
+    "clip": [86, 76, 508, 269],
+    "alt": "Two panels comparing the raw translation defect D_{T1} Q_Q(r) with a jump at 5/2 against the canonically normalized continuous defect D_{T1} Q_*(r) across 5/2.",
+    "file": "fig6-pgl2-defect.svg",
+    "stylesheet": "drawings.css",
+    "symbols": {
+      "Qℚ": ["sec:intro", "Q_{\\Q}"]
+    }
+  }
+}

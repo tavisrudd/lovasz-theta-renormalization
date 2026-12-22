@@ -1,0 +1,1201 @@
+% Notation definitions for Arithmetic Renormalization of Lovasz Theta
+% Scoped cleanly by section with explicit \ReaderUse imports.
+
+% ============================================================================
+% Abstract (paper-start)
+% ============================================================================
+\ReaderSymbol{paper-start}{T}
+  {Lovász theta function of cycle powers}{Continuous strictly increasing function}
+  {Continuous extension to $[2,\infty)$ of $T(a/c)=\vartheta(C_a^{c-1})$ for reduced rationals $a/c>2$, with $T(n)=n$ at integers $n\ge 2$.}
+  {}
+  {eq:bpt}
+\ReaderAlias{paper-start}{T}{T',T^{-1}}
+\ReaderSymbol{paper-start}{a}
+  {Base numerator}{Positive integer}
+  {Numerator of a reduced rational $a/c>2$ ($a>2c\ge 2$, $\gcd(a,c)=1$, hence $a\ge 3$).}
+  {}
+  {eq:bpt}
+\ReaderSymbol{paper-start}{c}
+  {Base denominator}{Positive integer}
+  {Denominator of a reduced rational $a/c>2$ ($\gcd(a,c)=1$).}
+  {}
+  {eq:bpt}
+\ReaderSymbol{paper-start}{\vartheta}
+  {Lovász theta number}{Graph parameter}
+  {Semidefinite sandwich parameter between independence number and Shannon capacity of a graph.}
+  {}
+  {eq:bpt}
+\ReaderSymbol{paper-start}{C_a^{c-1}}
+  {Cycle power graph}{Circulant graph}
+  {Graph on $\mathbb{Z}/a\mathbb{Z}$ joining distinct vertices at cyclic distance in $\{1,\dots,c-1\}$.}
+  {}
+  {eq:bpt}
+\ReaderSymbol{paper-start}{h}
+  {Local increment}{Real perturbation}
+  {Small real displacement $h\to 0$ measuring local cusp or scaling behavior.}
+  {}
+  {thm:sobolev-ac}
+\ReaderSymbol{paper-start}{\varphi_2}
+  {Balazard–Martin divisor function}{Continuous $1$-periodic function}
+  {Series $\varphi_2(y)=\sum_{k\ge 1} B_2(\{ky\})/k^2$, related to the large-$n$ theta deficit by $D_0(y)=2(\varphi_2(0)-\varphi_2(y))$.}
+  {}
+  {eq:divisor-id}
+\ReaderSymbol{paper-start}{p}
+  {Neighbor numerator}{Positive integer}
+  {Numerator of a Farey neighbor $p/b$ of $a/c$ satisfying $pc-ab=\sigma\in\{+1,-1\}$ and $p\ge a$.}
+  {}
+  {thm:farey-transfer}
+\ReaderSymbol{paper-start}{b}
+  {Neighbor denominator}{Positive integer}
+  {Denominator of a Farey neighbor $p/b$ of $a/c$ ($pc-ab=\sigma$).}
+  {}
+  {thm:farey-transfer}
+\ReaderSymbol{paper-start}{\widetilde G}
+  {Numerator-weighted cusp invariant}{Positive function}
+  {Set $\widetilde G(a/c)=a^2B(a/c)$, eliminating the $O(1/p)$ normalization error in the Farey transfer to yield $O(a/p^2)$.}
+  {}
+  {thm:farey-transfer}
+\ReaderSymbol{paper-start}{B}
+  {Cusp moment}{Positive real number}
+  {Second-sine moment $B(a/c)=\int_0^1 P_{a/c}(t)\sin^2(\pi t)\,\mathrm dt$ of the extremal polynomial.}
+  {}
+  {eq:B-Lambda}
+\ReaderSymbol{paper-start}{S_n}
+  {Finite Sudler product}{Positive real number}
+  {Product $S_n(\zeta)=\prod_{j=1}^n |1-\zeta^j|$ for $\zeta\in S^1$.}
+  {}
+  {thm:farey-transfer}
+\ReaderAlias{paper-start}{S_n}{S_b,S_c,S_{2c}}
+\ReaderSymbol{paper-start}{\delta}
+  {Signed reciprocal numerator}{Rational number}
+  {Shift parameter $\delta=\sigma/a\in[-1/3,1/3]\setminus\{0\}$.}
+  {}
+  {thm:farey-transfer}
+\ReaderSymbol{paper-start}{D}
+  {Farey scale ratio}{Rational number $\ge 1$}
+  {Ratio $D=p/a\ge 1$ of numerators between Farey neighbors $a/c$ and $p/b$.}
+  {}
+  {thm:farey-transfer}
+\ReaderSymbol{paper-start}{G}
+  {Denominator-weighted cusp invariant}{Positive function}
+  {Set $G(a/c)=c^2B(a/c)$ on rationals, and $G(x)=\lim_{n\to\infty}G(p_n/q_n)$ at Wilton irrationals $x>2$, where $T'(x)=2G(x)$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{paper-start}{x}
+  {Ratio parameter}{Real number $>2$}
+  {Continuous argument $x\in[2,\infty)$ of the Lovász theta extension $T(x)$ and arithmetic staircase $R(x)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{W}
+  {Wilton function}{Continued-fraction series}
+  {Alternating continued-fraction series $W(\{x\})=\sum_{k=0}^\infty (-1)^k\beta_{k-1}\log(1/\alpha_k)$ with partial sums $W_N(\{x\})$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{paper-start}{A_{\mathrm{Wilton}}}
+  {Renormalized Wilton correction}{Bounded irrational function}
+  {Limit $A_{\mathrm{Wilton}}(x)=\lim_{N\to\infty}(\log G(p_N/q_N)+\frac{2}{x}W_N(\{x\}))$, continuous at every irrational $x>2$ with rational jump $J(a)$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{paper-start}{C}
+  {Continuous residual}{Continuous function on $(2,\infty)$}
+  {Twice-renormalized residual $C(x)=A_{\mathrm{Wilton}}(x)-\frac{K}{\pi}\widetilde H(x)-S_3(x)\in C^0((2,\infty))$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{paper-start}{Q_*}
+  {Canonically normalized modular invariant}{Function on $\mathbb{Q}\cap(2,\infty)$}
+  {Defined by $Q_*(a/c)=\frac{a}{c}(\log G(a/c)+M(a)-S_3^\#(a/c))$, whose weight-$-1$ $\mathrm{PGL}_2(\mathbb{Z})$ defects extend continuously across all of $U$.}
+  {}
+  {eq:Qstar}
+\ReaderSymbol{paper-start}{I}
+  {Compact parameter interval}{Closed interval $[u,v]\subset(2,\infty)$}
+  {Compact interval on which local Sobolev integrability $T'\in L^s(I)$ and $T^{-1}\in W^{1,s}(T(I))$ are classified.}
+  {}
+  {thm:sobolev-ac}
+\ReaderSymbol{paper-start}{s}
+  {Integrability exponent}{Positive real number}
+  {Lebesgue or Sobolev exponent in $T'\in L^s(I)$ and $T^{-1}\in W^{1,s}(T(I))$.}
+  {}
+  {thm:sobolev-ac}
+\ReaderSymbol{paper-start}{m_-}
+  {Left-cusp minimal numerator}{Positive integer}
+  {Smallest numerator $m_-(I)=\min\{a:a/c\in(u,v],\,\gcd(a,c)=1\}$ on $I=[u,v]$, governing $T'\in L^s(I)\iff s<m_-(I)/2$.}
+  {}
+  {thm:sobolev-ac}
+\ReaderSymbol{paper-start}{m_+}
+  {Right-cusp minimal numerator}{Positive integer}
+  {Smallest numerator $m_+(I)=\min\{a:a/c\in[u,v),\,\gcd(a,c)=1\}$ on $I=[u,v]$, governing $T^{-1}\in W^{1,s}(T(I))\iff s<1+m_+(I)/2$.}
+  {}
+  {thm:sobolev-ac}
+\ReaderSymbol{paper-start}{h_T}
+  {Pointwise scaling exponent of theta}{Positive real number}
+  {Limit $\lim_{h\to 0}\log|T(x+h)-T(x)|/\log|h|$, identically $1$ at every irrational $x>2$.}
+  {}
+  {thm:sobolev-ac}
+\ReaderSymbol{paper-start}{R}
+  {Arithmetic Sudler staircase}{Monotone pure-jump function}
+  {Pure-jump limit $R(x)=2\prod_{k=1}^\infty(1-\frac{2}{\lfloor kx\rfloor(\lfloor kx\rfloor+1)})\in[1,2]$ of $R_{\mathbb{Q}}(a/c)=S_{2c}(\zeta)/S_c(\zeta)^2$.}
+  {}
+  {thm:staircase}
+\ReaderAlias{paper-start}{R}{R_{\Q}}
+\ReaderSymbol{paper-start}{\zeta}
+  {Cyclotomic root of unity}{Complex root of unity}
+  {Primitive $a$-th root of unity $\zeta=e^{2\pi ip/a}$ or $\zeta=e^{2\pi ic^{-1}/a}$ appearing in the Sudler product factorization.}
+  {}
+  {thm:farey-transfer}
+\ReaderSymbol{paper-start}{h_{\log R}}
+  {Pointwise Hölder exponent of staircase}{Nonnegative real number}
+  {Local Hölder exponent of $\log R$ at an irrational $x>2$, given exactly by $3/\mu(x)$.}
+  {}
+  {thm:staircase}
+\ReaderSymbol{paper-start}{\mu}
+  {Irrationality exponent}{Real number in $[2,\infty]$}
+  {Supremum of exponents $\tau$ for which $|x-p/q|<q^{-\tau}$ has infinitely many reduced rational solutions.}
+  {}
+  {thm:staircase}
+\ReaderSymbol{paper-start}{\alpha}
+  {Multifractal regularity level}{Real number in $[0,3/2]$}
+  {Target Hölder exponent in the Hausdorff spectrum $\dim_H\{x>2:h_{\log R}(x)=\alpha\}=2\alpha/3$.}
+  {}
+  {thm:staircase}
+
+% ============================================================================
+% Section 1: Introduction and Main Results (sec:intro)
+% ============================================================================
+\ReaderUse{sec:intro}{paper-start}{T}
+\ReaderUse{sec:intro}{paper-start}{a}
+\ReaderUse{sec:intro}{paper-start}{c}
+\ReaderUse{sec:intro}{paper-start}{\vartheta}
+\ReaderUse{sec:intro}{paper-start}{C_a^{c-1}}
+\ReaderUse{sec:intro}{paper-start}{h}
+\ReaderUse{sec:intro}{paper-start}{\varphi_2}
+\ReaderUse{sec:intro}{paper-start}{p}
+\ReaderUse{sec:intro}{paper-start}{b}
+\ReaderUse{sec:intro}{paper-start}{\widetilde G}
+\ReaderUse{sec:intro}{paper-start}{B}
+\ReaderUse{sec:intro}{paper-start}{S_n}
+\ReaderUse{sec:intro}{paper-start}{\delta}
+\ReaderUse{sec:intro}{paper-start}{D}
+\ReaderUse{sec:intro}{paper-start}{G}
+\ReaderUse{sec:intro}{paper-start}{x}
+\ReaderUse{sec:intro}{paper-start}{W}
+\ReaderUse{sec:intro}{paper-start}{A_{\mathrm{Wilton}}}
+\ReaderUse{sec:intro}{paper-start}{C}
+\ReaderUse{sec:intro}{paper-start}{Q_*}
+\ReaderUse{sec:intro}{paper-start}{I}
+\ReaderUse{sec:intro}{paper-start}{s}
+\ReaderUse{sec:intro}{paper-start}{m_-}
+\ReaderUse{sec:intro}{paper-start}{m_+}
+\ReaderUse{sec:intro}{paper-start}{R}
+\ReaderUse{sec:intro}{paper-start}{\zeta}
+\ReaderUse{sec:intro}{paper-start}{\mu}
+\ReaderUse{sec:intro}{paper-start}{\alpha}
+\ReaderSymbol{sec:intro}{P_{a/c}}
+  {Bachoc–Pêcher–Thiéry polynomial}{Even trigonometric polynomial}
+  {Extremal polynomial $P_{a/c}(t)=\prod_{j=1}^{c-1}(1-\sin^2(\pi t)/\sin^2(\pi r_j/a))$ of degree $c-1$, nonnegative on the $a$-grid.}
+  {}
+  {eq:bpt}
+\ReaderSymbol{sec:intro}{r_j}
+  {Floored progression node}{Positive integer}
+  {Integer $r_j=\lfloor ja/c\rfloor$ determining the $j$-th zero of $P_{a/c}$.}
+  {}
+  {eq:bpt}
+\ReaderSymbol{sec:intro}{t}
+  {Integration variable}{Real number in $[0,1]$}
+  {Circle coordinate in the Bachoc–Pêcher–Thiéry integral $T(a/c)=a\int_0^1 P_{a/c}(t)\,\mathrm dt$.}
+  {}
+  {eq:bpt}
+\ReaderSymbol{sec:intro}{r}
+  {Rational argument}{Rational number $>2$}
+  {Reduced rational point $r=a/c>2$ at which local cusp asymptotics, jumps, or one-sided limits are evaluated.}
+  {}
+  {eq:local-cusp}
+\ReaderAlias{sec:intro}{r}{r_0,r^+,r^-,r^\sigma,r^\pm}
+\ReaderSymbol{sec:intro}{\sigma}
+  {Farey orientation sign}{Sign in $\{+1,-1\}$}
+  {Determinant $\sigma=pc-ab\in\{+1,-1\}$; $\sigma=+1$ means approach from the right, $\sigma=-1$ from the left.}
+  {}
+  {eq:local-cusp}
+\ReaderSymbol{sec:intro}{\Lambda}
+  {Gamma transfer factor}{Smooth positive function}
+  {Exact normalization $\Lambda(\delta)=(2\pi)^{2\delta}\frac{\Gamma(1+\delta)^3}{\Gamma(1-\delta)\Gamma(1+2\delta)}$, satisfying $\Lambda(\delta)\Lambda(-\delta)=\pi\delta\cot(\pi\delta)$.}
+  {}
+  {eq:B-Lambda}
+\ReaderSymbol{sec:intro}{D_0}
+  {Limiting theta deficit}{Continuous $1$-periodic function}
+  {Series $D_0(y)=2\sum_{k\ge 1}\frac{\{ky\}(1-\{ky\})}{k^2}=\frac{2}{\pi^2}\sum_{m\ge 1}\frac{d(m)}{m^2}(1-\cos(2\pi my))$.}
+  {}
+  {eq:profile-import}
+\ReaderSymbol{sec:intro}{q}
+  {Large parameter or denominator}{Real or positive integer}
+  {Large argument $q\to\infty$ in the profile expansion $T(q)=q-D_0(q)/q+O(q^{-2})$, or reduced denominator in $p/q$.}
+  {}
+  {eq:profile-import}
+\ReaderSymbol{sec:intro}{y}
+  {Fractional phase}{Real number in $[0,1]$}
+  {Fractional part $y=\{x\}$ or periodic argument of $D_0(y)$ and $\varphi_2(y)$.}
+  {}
+  {eq:divisor-id}
+\ReaderSymbol{sec:intro}{d}
+  {Divisor-counting function}{Arithmetic function}
+  {Number $d(m)$ of positive divisors of a positive integer $m$.}
+  {}
+  {eq:divisor-id}
+\ReaderSymbol{sec:intro}{B_2}
+  {Second Bernoulli polynomial}{Quadratic polynomial}
+  {Polynomial $B_2(u)=u^2-u+\frac16$ appearing in Balazard–Martin's series $\varphi_2(y)=\sum_{k\ge 1}B_2(\{ky\})/k^2$.}
+  {}
+  {eq:divisor-id}
+\ReaderSymbol{sec:intro}{G_{\mathrm{BM}}}
+  {Balazard–Martin bounded correction}{Bounded function}
+  {Bounded correction in Balazard–Martin's identity $\varphi_2'(y)=-W(y)+2G_{\mathrm{BM}}(y)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{E_n}
+  {Rescaled theta deficit}{Continuous function on $[0,1]$}
+  {Finite-$n$ deficit $E_n(y)=n(n+y-T(n+y))$ converging uniformly to $D_0(y)$.}
+  {}
+  {fig:divisor-collapse}
+\ReaderAlias{sec:intro}{E_n}{E,\widehat E_{25}}
+\ReaderSymbol{sec:intro}{p_n}
+  {Convergent numerator}{Positive integer}
+  {Numerator of the $n$-th continued-fraction convergent $p_n/q_n$ of $x=[a_0;a_1,a_2,\dots]>2$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{p_n}{p_{n-1},p_N,p_{2m},p_{2m+1}}
+\ReaderSymbol{sec:intro}{q_n}
+  {Convergent denominator}{Positive integer}
+  {Denominator of the $n$-th continued-fraction convergent $p_n/q_n$ of $x=[a_0;a_1,a_2,\dots]>2$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{q_n}{q_{n-1},q_{n+1},q_k,q_{k+1},q_N,q_{2m}}
+\ReaderSymbol{sec:intro}{a_n}
+  {Partial quotient}{Positive integer}
+  {Continued-fraction digit $a_n=\lfloor 1/\alpha_{n-1}\rfloor$ of $x=[a_0;a_1,a_2,\dots]$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{a_n}{a_0,a_1,a_2,a_{2m+1},a_{2m+2}}
+\ReaderSymbol{sec:intro}{\alpha_k}
+  {Gauss-map iterate}{Real number in $(0,1)$}
+  {Defined by $\alpha_0=\{x\}$ and $\alpha_{k+1}=\{1/\alpha_k\}$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{\alpha_k}{\alpha_0,\alpha_{k+1}}
+\ReaderSymbol{sec:intro}{\beta_k}
+  {Continued-fraction approximation weight}{Positive real number}
+  {Product $\beta_{-1}=1$, $\beta_k=\alpha_0\cdots\alpha_k=(q_{k+1}+\alpha_{k+1}q_k)^{-1}=|q_kx-p_k|$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{\beta_k}{\beta_{-1},\beta_{k-1}}
+\ReaderSymbol{sec:intro}{W_N}
+  {Partial Wilton sum}{Real number}
+  {Truncated alternating series $W_N(\{x\})=\sum_{k=0}^{N-1}(-1)^k\beta_{k-1}\log(1/\alpha_k)$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{W_N}{W_{2m},W_{2m+1}}
+\ReaderSymbol{sec:intro}{\Bcal}
+  {Brjuno function}{Positive continued-fraction series}
+  {Classical Brjuno series $\mathcal{B}(\{x\})=\sum_{k=0}^\infty \beta_{k-1}\log(1/\alpha_k)$ with partial sums $\mathcal{B}_N(\{x\})$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{\Bcal}{\Bcal_N}
+\ReaderSymbol{sec:intro}{A_N}
+  {Truncated Wilton correction}{Piecewise smooth function}
+  {Approximant $A_N(x)=\log G(p_N/q_N)+\frac{2}{x}W_N(\{x\})$, converging uniformly at rate $O(1/p_N)$ to $A_{\mathrm{Wilton}}(x)$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{F}
+  {Logarithmic staircase}{Monotone pure-jump function}
+  {Defined by $F(x)=\log R(x)$, with pointwise Hölder exponent $h_F(x)=3/\mu(x)$.}
+  {}
+  {thm:staircase}
+\ReaderSymbol{sec:intro}{h_F}
+  {Pointwise Hölder exponent of log staircase}{Nonnegative real number}
+  {Local Hölder exponent of $F=\log R$ at an irrational $x>2$, equal to $3/\mu(x)$.}
+  {}
+  {thm:staircase}
+\ReaderSymbol{sec:intro}{H_{\mathrm{Hilb}}}
+  {Periodic Hilbert transform of Brjuno function}{Real function}
+  {Boundary imaginary part of the Marmi–Moussa–Yoccoz complex Brjuno function, continuous at irrationals with jump $+\pi/q$ at $p/q$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{\widetilde H}
+  {Inverted complex Brjuno trace}{Real function}
+  {Defined by $\widetilde H(x)=-H_{\mathrm{Hilb}}(1/x)$, continuous at irrationals with jump $+\pi/a$ at $a/c$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{K}
+  {Leading rational jump constant}{Positive real constant}
+  {Universal constant $K=4(\log(2\pi)-\gamma)\approx 5.042636$ in $J(a)=K/a+J_3(a)$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{J}
+  {Exact rational jump}{Real sequence}
+  {Odd gamma jump $J(a)=\log(\Lambda(1/a)/\Lambda(-1/a))=K/a+J_3(a)$ of $A_{\mathrm{Wilton}}$ at $a/c$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderAlias{sec:intro}{J}{J_3}
+\ReaderSymbol{sec:intro}{S_3}
+  {Odd-zeta step function}{Locally BV function}
+  {Convergent jump series $S_3(x)=\sum_{a/c\in(2,x),\,\gcd(a,c)=1} J_3(a)$, with midpoint normalization $S_3^\#$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{I_N}
+  {Continued-fraction cylinder}{Open interval}
+  {Cylinder interval of depth $N$ sharing the first $N$ partial quotients, of length $\frac{1}{q_N(q_N+q_{N-1})}$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{M}
+  {Canonical rational midpoint shift}{Real sequence}
+  {Even gamma shift $M(a)=\frac12\log(\frac{\pi}{a}\cot\frac{\pi}{a})=\frac12\log(\Lambda(1/a)\Lambda(-1/a))$.}
+  {}
+  {eq:Qstar}
+\ReaderSymbol{sec:intro}{Q_{\Q}}
+  {Raw rational modular invariant}{Function on $\mathbb{Q}\cap(2,\infty)$}
+  {Defined by $Q_{\mathbb{Q}}(a/c)=\frac{a}{c}\log G(a/c)$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{g}
+  {Modular transformation}{Element of $\mathrm{PGL}_2(\mathbb{Z})$}
+  {Möbius map $g(x)=\frac{ux+v}{wx+z}$ with $\det(g)=\pm 1$ mapping an admissible open interval $U\subset(2,\infty)$ into $(2,\infty)$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{U}
+  {Admissible modular domain}{Open interval in $(2,\infty)$}
+  {Open interval $U\subset(2,\infty)$ on which $g(U)\subset(2,\infty)$ for a given $g\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{\Dcal_g}
+  {Modular defect operator}{Linear operator}
+  {Defined by $\mathcal{D}_g F(x)=F(x)-\det(g)|wx+z|F(g(x))$ for $g\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderAlias{sec:intro}{\Dcal_g}{\Dcal_{T_1}}
+\ReaderSymbol{sec:intro}{\psi_g}
+  {Wilton modular cocycle}{Piecewise real-analytic function}
+  {Continuous piecewise real-analytic cocycle $\psi_g(x)=\mathcal{D}_g(-2W(\{x\}))$; satisfies $\psi_{T_1}\equiv 0$ and $\psi_{S_2}(x)=2\log(x-2)$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderAlias{sec:intro}{\psi_g}{\psi_{T_1},\psi_{S_2}}
+\ReaderSymbol{sec:intro}{T_1}
+  {Unit translation generator}{Element of $\mathrm{PGL}_2(\mathbb{Z})$}
+  {Shift transformation $T_1(x)=x+1$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{S_2}
+  {Inversion generator}{Element of $\mathrm{PGL}_2(\mathbb{Z})$}
+  {Inversion $S_2(x)=2+1/(x-2)$ preserving $(2,\infty)$ with $\det(S_2)=-1$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{a'}
+  {Transformed numerator}{Positive integer}
+  {Numerator of the reduced image $g(a/c)=a'/c'$ under $g\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{c'}
+  {Transformed denominator}{Positive integer}
+  {Denominator of the reduced image $g(a/c)=a'/c'$ under $g\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{u}
+  {Interval endpoint or matrix entry}{Real or integer}
+  {Left endpoint of $I=[u,v]$, argument of $B_2(u)$, or top-left entry of $g\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{v}
+  {Interval endpoint or matrix entry}{Real or integer}
+  {Right endpoint of $I=[u,v]$ or top-right entry of $g\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{w}
+  {Lower-left matrix entry}{Integer}
+  {Entry $w$ in $g(x)=\frac{ux+v}{wx+z}\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{z}
+  {Lower-right matrix entry}{Integer}
+  {Entry $z$ in $g(x)=\frac{ux+v}{wx+z}\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {}
+  {thm:pgl2-defects}
+\ReaderSymbol{sec:intro}{n}
+  {Integer index}{Nonnegative integer}
+  {Continued-fraction convergent index $n$, integer argument $T(n)=n$, or Sudler product length.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{m}
+  {Integer index}{Positive integer}
+  {Harmonic index in the divisor Fourier series, parity index $2m$, or odd-zeta summation index.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{k}
+  {Summation index}{Nonnegative integer}
+  {Index in the Wilton, Brjuno, divisor, and staircase product series.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{j}
+  {Product index}{Positive integer}
+  {Factor index in $P_{a/c}(t)$, $S_n(\zeta)$, and $R_{\mathbb{Q}}(a/c)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{N}
+  {Truncation depth}{Positive integer}
+  {Continued-fraction truncation depth in $W_N$, $A_N$, and cylinder $I_N$.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{\varepsilon}
+  {Small positive margin}{Positive real number}
+  {Small tolerance or distance from the boundary $x=2$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\gamma}
+  {Euler–Mascheroni constant or modular map}{Real constant or map}
+  {Euler–Mascheroni constant $\gamma\approx 0.5772$ in $K=4(\log(2\pi)-\gamma)$, or modular element in Bettin–Drappeau.}
+  {}
+  {thm:wilton-decomp}
+\ReaderSymbol{sec:intro}{C_5}
+  {Pentagon graph}{5-cycle}
+  {Five-cycle $C_5=C_5^1$ with Lovász theta $\vartheta(C_5)=\sqrt{5}$ and asymmetric cusps $h^{3/5}$ and $h^{7/5}$.}
+  {}
+  {fig:pentagon-cusps}
+\ReaderSymbol{sec:intro}{A_\infty}
+  {Muckenhoupt weight class}{Weight class}
+  {Class of weights whose measure and Lebesgue measure are mutually absolutely continuous with reverse-Hölder control; $T'\notin A_\infty$ near rationals.}
+  {}
+  {thm:sobolev-ac}
+
+% ============================================================================
+% Section 2: Cyclotomic Algebra and Farey Transfer (sec:transfer)
+% ============================================================================
+\ReaderUse{sec:transfer}{paper-start}{a}
+\ReaderUse{sec:transfer}{paper-start}{c}
+\ReaderUse{sec:transfer}{paper-start}{p}
+\ReaderUse{sec:transfer}{paper-start}{b}
+\ReaderUse{sec:transfer}{paper-start}{D}
+\ReaderUse{sec:transfer}{paper-start}{\delta}
+\ReaderUse{sec:transfer}{paper-start}{B}
+\ReaderUse{sec:transfer}{paper-start}{\widetilde G}
+\ReaderUse{sec:transfer}{paper-start}{S_n}
+\ReaderUse{sec:transfer}{paper-start}{\zeta}
+\ReaderUse{sec:transfer}{sec:intro}{\sigma}
+\ReaderUse{sec:transfer}{sec:intro}{\Lambda}
+\ReaderUse{sec:transfer}{sec:intro}{P_{a/c}}
+\ReaderUse{sec:transfer}{sec:intro}{r_j}
+\ReaderUse{sec:transfer}{sec:intro}{t}
+\ReaderUse{sec:transfer}{sec:intro}{y}
+\ReaderUse{sec:transfer}{sec:intro}{n}
+\ReaderUse{sec:transfer}{sec:intro}{m}
+\ReaderUse{sec:transfer}{sec:intro}{k}
+\ReaderUse{sec:transfer}{sec:intro}{j}
+\ReaderUse{sec:transfer}{sec:intro}{\varepsilon}
+\ReaderAlias{sec:transfer}{P_{a/c}}{P_{p/b}}
+\ReaderAlias{sec:transfer}{S_n}{S_{c-1},S_{2c-1}}
+\ReaderSymbol{sec:transfer}{f}
+  {Sine-weighted extremal polynomial}{Even trigonometric polynomial}
+  {Defined by $f(t)=P_{a/c}(t)\sin^2(\pi t)$ of degree $\le c$, nonnegative on the $a$-grid with mean $F_0=B(a/c)$.}
+  {}
+  {lem:discrete-pos}
+\ReaderSymbol{sec:transfer}{F_k}
+  {Fourier coefficient of sine-weighted polynomial}{Real number}
+  {Mode $F_k=\int_0^1 f(t)e^{-2\pi ikt}\,\mathrm dt$; satisfies $F_0=B(a/c)$ and $|F_k|\le B(a/c)$.}
+  {}
+  {lem:discrete-pos}
+\ReaderAlias{sec:transfer}{F_k}{F_0,F_j,F_{-k}}
+\ReaderSymbol{sec:transfer}{P_k}
+  {Fourier coefficient of extremal polynomial}{Real number}
+  {Mode $P_k=\int_0^1 P_{a/c}(t)\cos(2\pi kt)\,\mathrm dt$; satisfies $0\le P_0-P_k\le 2k^2B(a/c)$.}
+  {}
+  {lem:discrete-pos}
+\ReaderAlias{sec:transfer}{P_k}{P_0,P_j,P_{j-1},P_{j+1},P_{k+1}}
+\ReaderSymbol{sec:transfer}{\theta}
+  {Cyclotomic step angle}{Real angle}
+  {Angle $\theta=\pi p/a$ with $c\theta=\pi b+\varepsilon$, where $\varepsilon=\pi\sigma/a$.}
+  {}
+  {prop:fourier-sudler}
+\ReaderSymbol{sec:transfer}{q}
+  {Root-progression generator}{Complex root of unity}
+  {Unit-circle root $q=e^{2i\theta}=e^{2\pi ip/a}$ generating the roots of $H(z)$.}
+  {}
+  {prop:fourier-sudler}
+\ReaderSymbol{sec:transfer}{z}
+  {Unit-circle variable}{Complex number}
+  {Variable $z=e^{2\pi it}$ in the cyclotomic polynomial $H(z)=\prod_{j=-(c-1)}^{c-1}(z-q^j)$.}
+  {}
+  {prop:fourier-sudler}
+\ReaderSymbol{sec:transfer}{H}
+  {Symmetric cyclotomic polynomial}{Monic polynomial of degree $2c-1$}
+  {Product $H(z)=\prod_{j=-(c-1)}^{c-1}(z-q^j)=\sum_{r=0}^{2c-1}h_r z^{2c-1-r}$.}
+  {}
+  {prop:fourier-sudler}
+\ReaderSymbol{sec:transfer}{h_r}
+  {Coefficient of cyclotomic polynomial}{Complex coefficient}
+  {Coefficient of $z^{2c-1-r}$ in $H(z)$, obeying the first-order recurrence $\sin(r\theta)h_r=\sin(r\theta-2\varepsilon)h_{r-1}$.}
+  {}
+  {prop:fourier-sudler}
+\ReaderAlias{sec:transfer}{h_r}{h_{r-1},h_0,h_{c-1},h_c,h_{c-k},h_{c-k-1}}
+\ReaderSymbol{sec:transfer}{r}
+  {Polynomial index or frequency}{Integer or real}
+  {Coefficient index $r\in\{0,\dots,2c-1\}$ in $H(z)$, or continuous frequency in $\widehat L_\delta(r)$.}
+  {}
+  {prop:fourier-sudler}
+\ReaderSymbol{sec:transfer}{C}
+  {Polynomial normalization constant}{Positive constant}
+  {Leading factor in $f(t)=Cz^{-c}(z-1)H(z)$, evaluated via $P_{a/c}(0)=1$.}
+  {}
+  {prop:fourier-sudler}
+\ReaderSymbol{sec:transfer}{A_k}
+  {Phase-weighted Fourier mode}{Real number}
+  {Product $A_k=F_k\sin(k\theta)$, bounded uniformly by $|A_k/B(a/c)|\le 2\pi k/a$.}
+  {}
+  {eq:Ak-id}
+\ReaderSymbol{sec:transfer}{E_{\mathrm{prod}}}
+  {Frullani product error}{Smooth even function on $[-3/5,3/5]$}
+  {Logarithmic residual in $P_{p/b}(y)=L_\delta(Dy)(\frac{\pi y}{\sin\pi y})^{2+2\delta}e^{E_{\mathrm{prod}}(y)}$, with $C^j$ seminorms $O_j(|\delta|/D^2)$.}
+  {}
+  {lem:frullani}
+\ReaderSymbol{sec:transfer}{L_\delta}
+  {Limiting cusp profile}{Smooth decaying function}
+  {Product $L_\delta(X)=P_{a/c}(X)W_\delta(X)$ whose Fourier transform $\widehat L_\delta$ interpolates $P_k$.}
+  {}
+  {lem:frullani}
+\ReaderAlias{sec:transfer}{L_\delta}{\widehat L_\delta,L_0}
+\ReaderSymbol{sec:transfer}{W_\delta}
+  {Gamma-sine kernel}{Entire function}
+  {Defined by $W_\delta(X)=\frac{\sin\pi X}{\pi X}\frac{\Gamma(1+\delta)^2}{\Gamma(1+\delta-X)\Gamma(1+\delta+X)}$.}
+  {}
+  {lem:frullani}
+\ReaderSymbol{sec:transfer}{X}
+  {Rescaled variable}{Real number}
+  {Scaled coordinate $X=Dy$ inside the limiting cusp profile $L_\delta(X)$.}
+  {}
+  {lem:frullani}
+\ReaderSymbol{sec:transfer}{K_\delta}
+  {Frullani difference kernel}{Smooth function on $(0,\infty)$}
+  {Kernel $K_\delta(v)=\frac{\sinh((1+2\delta)v/2)}{\sinh(v/2)}-(1+2\delta)=O(|\delta|v^2 e^{|\delta|v})$.}
+  {}
+  {eq:frullani}
+\ReaderSymbol{sec:transfer}{u}
+  {Laplace or fractional variable}{Real number}
+  {Integration variable in Frullani's integral, or fractional frequency part $u\in[0,1]$ in $r=k+u$.}
+  {}
+  {lem:frullani}
+\ReaderSymbol{sec:transfer}{v}
+  {Scaled Frullani variable}{Positive real number}
+  {Rescaled Laplace variable $v=u/D$ in the exact representation of $E_{\mathrm{prod}}(y)$.}
+  {}
+  {eq:frullani}
+\ReaderSymbol{sec:transfer}{\ell}
+  {Residue-class index}{Integer in $\{0,\dots,c-1\}$}
+  {Arithmetic progression index modulo $c$ in the paired reflection of $E_{\mathrm{prod}}$.}
+  {}
+  {lem:frullani}
+\ReaderSymbol{sec:transfer}{u_\ell}
+  {Progression offset}{Real in $(0,1]$}
+  {Normalized offset paired with $v_\ell=1-u_\ell$ ($1\le\ell\le c-1$), with unpaired boundary $u_0=1$, $v_0=1+\delta$.}
+  {}
+  {lem:frullani}
+\ReaderAlias{sec:transfer}{u_\ell}{v_\ell,u_0,v_0}
+\ReaderSymbol{sec:transfer}{z_j}
+  {Shifted progression node}{Positive real}
+  {Node $z_j$ (and partner $z'_j$) in the progression decomposition of $E_{\mathrm{prod}}$.}
+  {}
+  {lem:frullani}
+\ReaderAlias{sec:transfer}{z_j}{z'_j}
+\ReaderSymbol{sec:transfer}{H_y}
+  {Inner progression summand}{Real function}
+  {Logarithmic summand for $1\le j<b$ in $E_{\mathrm{prod}}(y)$.}
+  {}
+  {lem:frullani}
+\ReaderSymbol{sec:transfer}{F_y}
+  {Tail progression summand}{Real function}
+  {Logarithmic summand for $j\ge b$ in $E_{\mathrm{prod}}(y)$.}
+  {}
+  {lem:frullani}
+\ReaderSymbol{sec:transfer}{\rho}
+  {Smooth partition of unity}{Compactly supported bump}
+  {Even smooth cutoff $\rho\in C^\infty_c((-3/5,3/5))$ with $\rho\equiv 1$ on $[-2/5,2/5]$ and $\sum_{n\in\mathbb{Z}}\rho(y+n)\equiv 1$.}
+  {}
+  {sec:transfer}
+\ReaderAlias{sec:transfer}{\rho}{\widehat\rho}
+\ReaderSymbol{sec:transfer}{s}
+  {Cusp Fourier exponent}{Real number $1+2\delta$}
+  {Exponent $s=1+2\delta\in[1/3,5/3]$ in the small-frequency expansion of $\widehat L_\delta$.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{g_\delta}
+  {Smooth localized test weight}{Schwartz function}
+  {Weight $g_\delta(y)=\rho(y)(\pi y)^2(\frac{\pi y}{\sin\pi y})^{2\delta}$ in Parseval's identity.}
+  {}
+  {sec:transfer}
+\ReaderAlias{sec:transfer}{g_\delta}{\widehat g_\delta,g_0,\widehat g_0}
+\ReaderSymbol{sec:transfer}{g_{\mathrm{err}}}
+  {Product-error test weight}{Smooth compactly supported function}
+  {Weight $g_{\mathrm{err}}(y)=g_\delta(y)(e^{E_{\mathrm{prod}}(y)}-1)$ with Schwartz seminorms $O(|\delta|/D^2)$.}
+  {}
+  {sec:transfer}
+\ReaderAlias{sec:transfer}{g_{\mathrm{err}}}{\widehat g_{\mathrm{err}}}
+\ReaderSymbol{sec:transfer}{M_\delta}
+  {Sine-power normalization}{Positive real}
+  {Integral $M_\delta=\int_0^1 \sin^{2\delta}(\pi v)\,\mathrm dv$.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{H_\delta}
+  {Sine-power distribution function}{Increasing function on $[0,1]$}
+  {Normalized primitive $H_\delta(u)=M_\delta^{-1}\int_0^u\sin^{2\delta}(\pi v)\,\mathrm dv$ interpolating $P_k$ in $\widehat L_\delta$.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{h_\delta}
+  {Small-frequency leading coefficient}{Positive real}
+  {Coefficient $h_\delta=\pi^{2\delta}/(sM_\delta)$ in $H_\delta(u)=h_\delta u^s+O(|\delta|u^{s+2})$.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{\ell_\delta}
+  {Normalized Fourier difference}{Continuous function}
+  {Function $\ell_\delta(r)=(\widehat L_\delta(r)-P_0)/B(a/c)$ with small-frequency asymptotics $-2h_\delta|r|^s$.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{R_\delta}
+  {Subleading Fourier remainder}{Continuous function}
+  {Remainder $R_\delta(r)=\ell_\delta(r)+2h_\delta|r|^s$, vanishing identically on $|r|\le 1/2$ at $\delta=0$.}
+  {}
+  {sec:transfer}
+\ReaderAlias{sec:transfer}{R_\delta}{R_0}
+\ReaderSymbol{sec:transfer}{J_\delta}
+  {Parseval remainder integral}{Real number}
+  {Integral $J_\delta(D)=\int R_\delta(t/D)\widehat g_\delta(t)\,\mathrm dt$ bounded by $O(|\delta|D^{-s-2}+D^{-M})$.}
+  {}
+  {sec:transfer}
+\ReaderAlias{sec:transfer}{J_\delta}{J_0}
+\ReaderSymbol{sec:transfer}{M}
+  {Schwartz decay order}{Positive integer}
+  {Arbitrary fixed decay exponent in the tail bound $O_M(D^{-M})$.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{\xi}
+  {Frequency variable}{Real number}
+  {Fourier variable in the Poisson-summation aliasing estimate.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{\psi}
+  {Test function}{Smooth function}
+  {Generic smooth bump used in the discrete-positivity aliasing bound.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{\widetilde G_{\mathrm{pred}}}
+  {Leading Farey transfer prediction}{Positive real}
+  {Predicted value $\widetilde G(a/c)\Lambda(\delta)D^{-2\delta}$ in Figure 3.}
+  {}
+  {fig:transfer-collapse}
+\ReaderSymbol{sec:transfer}{S_{\mathrm{pred}}}
+  {Leading Sudler reciprocity prediction}{Positive real}
+  {Predicted value $S_c(e^{2\pi ip/a})\Gamma(1-\delta)(D/(2\pi))^\delta$ in Figure 3.}
+  {}
+  {fig:transfer-collapse}
+
+% ============================================================================
+% Section 3: Arithmetic Staircase and Single-Sudler Reciprocity (sec:staircase)
+% ============================================================================
+\ReaderUse{sec:staircase}{paper-start}{a}
+\ReaderUse{sec:staircase}{paper-start}{c}
+\ReaderUse{sec:staircase}{paper-start}{p}
+\ReaderUse{sec:staircase}{paper-start}{b}
+\ReaderUse{sec:staircase}{paper-start}{D}
+\ReaderUse{sec:staircase}{paper-start}{\delta}
+\ReaderUse{sec:staircase}{paper-start}{B}
+\ReaderUse{sec:staircase}{paper-start}{S_n}
+\ReaderUse{sec:staircase}{paper-start}{R}
+\ReaderUse{sec:staircase}{paper-start}{\zeta}
+\ReaderUse{sec:staircase}{paper-start}{x}
+\ReaderUse{sec:staircase}{paper-start}{h}
+\ReaderUse{sec:staircase}{paper-start}{T}
+\ReaderUse{sec:staircase}{paper-start}{\mu}
+\ReaderUse{sec:staircase}{paper-start}{\alpha}
+\ReaderUse{sec:staircase}{paper-start}{h_T}
+\ReaderUse{sec:staircase}{paper-start}{h_{\log R}}
+\ReaderUse{sec:staircase}{sec:intro}{\sigma}
+\ReaderUse{sec:staircase}{sec:intro}{\Lambda}
+\ReaderUse{sec:staircase}{sec:intro}{r}
+\ReaderUse{sec:staircase}{sec:intro}{F}
+\ReaderUse{sec:staircase}{sec:intro}{h_F}
+\ReaderUse{sec:staircase}{sec:intro}{p_n}
+\ReaderUse{sec:staircase}{sec:intro}{q_n}
+\ReaderUse{sec:staircase}{sec:intro}{n}
+\ReaderUse{sec:staircase}{sec:intro}{m}
+\ReaderUse{sec:staircase}{sec:intro}{k}
+\ReaderUse{sec:staircase}{sec:intro}{j}
+\ReaderAlias{sec:staircase}{S_n}{S_k,S_{2k}}
+\ReaderAlias{sec:staircase}{R}{R'}
+\ReaderSymbol{sec:staircase}{u}
+  {Numerator shift parameter}{Real in $(0,1/2)$}
+  {Reciprocal parameter $u=1/a$ in the gamma expansion of $\Delta\log R(a/c)$.}
+  {}
+  {sec:staircase}
+\ReaderSymbol{sec:staircase}{v}
+  {Secondary variable}{Real number}
+  {Parameter in the asymptotic expansion of $R(2+h)$ and $R(x)$.}
+  {}
+  {sec:staircase}
+\ReaderSymbol{sec:staircase}{Q}
+  {Minimal denominator in window}{Positive integer}
+  {Smallest denominator of a reduced rational in $[x-h,x+h]$, controlling $\operatorname{osc}_{[x-h,x+h]}F\asymp Q^{-3}$.}
+  {}
+  {sec:staircase}
+
+% ============================================================================
+% Section 4: Multiplicative Wilton Decomposition and PGL2 Defects (sec:wilton-pgl2)
+% ============================================================================
+\ReaderUse{sec:wilton-pgl2}{paper-start}{a}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{c}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{p}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{\delta}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{G}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{x}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{W}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{A_{\mathrm{Wilton}}}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{C}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{Q_*}
+\ReaderUse{sec:wilton-pgl2}{paper-start}{h}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\sigma}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\Lambda}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{r}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{p_n}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{q_n}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{a_n}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\alpha_k}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\beta_k}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{W_N}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{A_N}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{H_{\mathrm{Hilb}}}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\widetilde H}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{K}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{J}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{S_3}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{I_N}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{M}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{Q_{\Q}}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{g}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{U}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\Dcal_g}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\psi_g}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{T_1}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{a'}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{c'}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{u}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{w}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{z}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{q}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{k}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{m}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{N}
+\ReaderUse{sec:wilton-pgl2}{sec:intro}{\varepsilon}
+\ReaderAlias{sec:wilton-pgl2}{p_n}{p_0,p_1,p_k,p_{k+1},p_{k-1},p_M}
+\ReaderAlias{sec:wilton-pgl2}{q_n}{q_0,q_1,q_{N-1}}
+\ReaderAlias{sec:wilton-pgl2}{a_n}{a_{k+1},a_r}
+\ReaderAlias{sec:wilton-pgl2}{\alpha_k}{\alpha_m}
+\ReaderAlias{sec:wilton-pgl2}{W_N}{W_{\mathrm{fin}}}
+\ReaderAlias{sec:wilton-pgl2}{A_N}{A_k,A_{k+1},A_M,A_{n_0}}
+\ReaderSymbol{sec:wilton-pgl2}{D_k}
+  {Convergent numerator ratio}{Rational number $>1$}
+  {Step ratio $D_k=p_{k+1}/p_k=a_{k+1}+p_{k-1}/p_k$ along continued-fraction convergents.}
+  {}
+  {sec:wilton-pgl2}
+\ReaderSymbol{sec:wilton-pgl2}{\sigma_k}
+  {Convergent orientation sign}{Sign $(-1)^k$}
+  {Alternating Farey determinant $\sigma_k=p_{k+1}q_k-p_kq_{k+1}=(-1)^k$.}
+  {}
+  {sec:wilton-pgl2}
+\ReaderSymbol{sec:wilton-pgl2}{n_0}
+  {Initial convergent index}{Nonnegative integer}
+  {First index with $p_{n_0}\ge 3$, where the uniform transfer starts.}
+  {}
+  {sec:wilton-pgl2}
+\ReaderSymbol{sec:wilton-pgl2}{M_0}
+  {Compact upper bound}{Real constant $>2$}
+  {Upper endpoint of the compact interval $[2+\varepsilon,M_0]$.}
+  {}
+  {sec:wilton-pgl2}
+\ReaderSymbol{sec:wilton-pgl2}{\alpha_{\mathrm{next}}}
+  {Trailing complete quotient}{Small positive real}
+  {Next Gauss iterate tending to $0$ as $x$ approaches a rational $r=a/c$ from one side.}
+  {}
+  {sec:wilton-pgl2}
+\ReaderSymbol{sec:wilton-pgl2}{A_{\mathrm{ren}}}
+  {First-renormalized Wilton correction}{Real function}
+  {Intermediate function $A_{\mathrm{Wilton}}(x)-\frac{K}{\pi}\widetilde H(x)$ with summable $O(a^{-3})$ rational jumps.}
+  {}
+  {sec:wilton-pgl2}
+\ReaderSymbol{sec:wilton-pgl2}{\phi}
+  {Euler totient function}{Arithmetic function}
+  {Number $\phi(a)$ of reduced fractions with numerator $a$ in a unit interval.}
+  {}
+  {sec:wilton-pgl2}
+\ReaderSymbol{sec:wilton-pgl2}{g'}
+  {Derivative of Möbius map}{Nonzero real function}
+  {Derivative $g'(x)=\det(g)/(wx+z)^2$ appearing in the orientation sign of $\mathcal{D}_g$.}
+  {}
+  {sec:wilton-pgl2}
+
+% ============================================================================
+% Section 5: Uniform Farey Secant Slopes and Differentiability (sec:diff)
+% ============================================================================
+\ReaderUse{sec:diff}{paper-start}{T}
+\ReaderUse{sec:diff}{paper-start}{a}
+\ReaderUse{sec:diff}{paper-start}{c}
+\ReaderUse{sec:diff}{paper-start}{p}
+\ReaderUse{sec:diff}{paper-start}{b}
+\ReaderUse{sec:diff}{paper-start}{D}
+\ReaderUse{sec:diff}{paper-start}{\delta}
+\ReaderUse{sec:diff}{paper-start}{B}
+\ReaderUse{sec:diff}{paper-start}{G}
+\ReaderUse{sec:diff}{paper-start}{x}
+\ReaderUse{sec:diff}{paper-start}{W}
+\ReaderUse{sec:diff}{paper-start}{C}
+\ReaderUse{sec:diff}{paper-start}{I}
+\ReaderUse{sec:diff}{paper-start}{R}
+\ReaderUse{sec:diff}{paper-start}{h}
+\ReaderUse{sec:diff}{sec:intro}{\sigma}
+\ReaderUse{sec:diff}{sec:intro}{\Lambda}
+\ReaderUse{sec:diff}{sec:intro}{D_0}
+\ReaderUse{sec:diff}{sec:intro}{y}
+\ReaderUse{sec:diff}{sec:intro}{t}
+\ReaderUse{sec:diff}{sec:intro}{r}
+\ReaderUse{sec:diff}{sec:intro}{q}
+\ReaderUse{sec:diff}{sec:intro}{d}
+\ReaderUse{sec:diff}{sec:intro}{p_n}
+\ReaderUse{sec:diff}{sec:intro}{q_n}
+\ReaderUse{sec:diff}{sec:intro}{a_n}
+\ReaderUse{sec:diff}{sec:intro}{W_N}
+\ReaderUse{sec:diff}{sec:intro}{K}
+\ReaderUse{sec:diff}{sec:intro}{J}
+\ReaderUse{sec:diff}{sec:intro}{u}
+\ReaderUse{sec:diff}{sec:intro}{v}
+\ReaderUse{sec:diff}{sec:intro}{w}
+\ReaderUse{sec:diff}{sec:intro}{n}
+\ReaderUse{sec:diff}{sec:intro}{m}
+\ReaderUse{sec:diff}{sec:intro}{k}
+\ReaderUse{sec:diff}{sec:intro}{j}
+\ReaderUse{sec:diff}{sec:intro}{\varepsilon}
+\ReaderUse{sec:diff}{sec:transfer}{f}
+\ReaderUse{sec:diff}{sec:transfer}{F_k}
+\ReaderUse{sec:diff}{sec:transfer}{P_k}
+\ReaderUse{sec:diff}{sec:transfer}{E_{\mathrm{prod}}}
+\ReaderUse{sec:diff}{sec:transfer}{\rho}
+\ReaderUse{sec:diff}{sec:transfer}{s}
+\ReaderUse{sec:diff}{sec:transfer}{h_\delta}
+\ReaderUse{sec:diff}{sec:transfer}{\ell_\delta}
+\ReaderUse{sec:diff}{sec:transfer}{M}
+\ReaderUse{sec:diff}{sec:transfer}{\xi}
+\ReaderAlias{sec:diff}{p_n}{p_{n+1},p_{n+2},p_{2m-1}}
+\ReaderAlias{sec:diff}{q_n}{q_{n+2},q_{2m-1},q_{2m+1}}
+\ReaderAlias{sec:diff}{a_n}{a_{n+1},a_{n+2},a_{n+3}}
+\ReaderSymbol{sec:diff}{C_{\mathrm{abs}}}
+  {Absolute secant constant}{Positive constant}
+  {Absolute constant independent of $a,c,p,b$ in the uniform Farey secant-slope bound.}
+  {}
+  {prop:secant}
+\ReaderSymbol{sec:diff}{f_\delta}
+  {Secant test weight}{Compactly supported function}
+  {Localized weight $f_\delta(y)=\rho(y)(\frac{\pi y}{\sin\pi y})^{2+2\delta}$ in the Parseval evaluation of $T(p/b)-T(a/c)$.}
+  {}
+  {prop:secant}
+\ReaderAlias{sec:diff}{f_\delta}{\widehat f_\delta}
+\ReaderSymbol{sec:diff}{f_{\mathrm{err}}}
+  {Secant product-error weight}{Compactly supported function}
+  {Perturbation $f_{\mathrm{err}}(y)=f_\delta(y)(e^{E_{\mathrm{prod}}(y)}-1)$ with Schwartz decay.}
+  {}
+  {prop:secant}
+\ReaderAlias{sec:diff}{f_{\mathrm{err}}}{\widehat f_{\mathrm{err}}}
+\ReaderSymbol{sec:diff}{\psi_2}
+  {Smooth cutoff complement}{Smooth function}
+  {Auxiliary smooth function $\psi_2(y)=(1-\rho(y))\sin^{-2}(\pi y)$ separating the zero-frequency singularity.}
+  {}
+  {prop:secant}
+\ReaderAlias{sec:diff}{\psi_2}{\psi_2'',\widetilde\psi_2}
+\ReaderSymbol{sec:diff}{M_{-1-\delta}}
+  {Secant fractional-Laplacian moment}{Real constant}
+  {Evaluation constant yielding the exact prefactor $\frac{2\sigma}{1+2\delta}\Lambda(\delta)$ in the Farey secant formula.}
+  {}
+  {prop:secant}
+\ReaderAlias{sec:diff}{M_{-1-\delta}}{M_{-\delta},M_{-1}}
+\ReaderSymbol{sec:diff}{I_0}
+  {Principal secant interval}{Closed interval}
+  {Farey interval between adjacent convergents or semiconvergents containing the perturbed point $y$.}
+  {}
+  {sec:diff}
+\ReaderAlias{sec:diff}{I_0}{I_L,I_R}
+\ReaderSymbol{sec:diff}{L}
+  {Candidate derivative limit}{Positive real}
+  {Limiting value $L=2G(x)$ in the differentiability characterization.}
+  {}
+  {sec:diff}
+\ReaderSymbol{sec:diff}{r_k}
+  {Semiconvergent or Farey endpoint}{Reduced rational}
+  {Rational endpoint in the Farey subdivision between consecutive convergents.}
+  {}
+  {sec:diff}
+\ReaderAlias{sec:diff}{r_k}{r_{k+1},r_1,r_j}
+\ReaderSymbol{sec:diff}{o_n}
+  {Reflection obstruction quotient}{Positive real}
+  {Ratio $a_{n+2}^{2/p_{n+1}}/a_{n+1}$ (or its odd/even counterpart) controlling super-Liouville nondifferentiability.}
+  {}
+  {sec:diff}
+\ReaderSymbol{sec:diff}{y_m}
+  {Semiconvergent test point}{Rational number}
+  {Sequence of rational points approaching $x$ along a Farey mediant chain.}
+  {}
+  {sec:diff}
+\ReaderSymbol{sec:diff}{z_m}
+  {Mediant sequence point}{Rational number}
+  {Intermediate rational $z_m=\frac{mp_n+p_{n-1}}{mq_n+q_{n-1}}$ between $p_{n-1}/q_{n-1}$ and $p_{n+1}/q_{n+1}$.}
+  {}
+  {sec:diff}
+\ReaderAlias{sec:diff}{z_m}{z_{m+1},z_{M_n}}
+\ReaderSymbol{sec:diff}{M_n}
+  {Optimal mediant index}{Positive integer}
+  {Mediant step index maximizing the reflection secant slope near $p_n/q_n$.}
+  {}
+  {sec:diff}
+\ReaderSymbol{sec:diff}{u_0}
+  {Normalized secant displacement}{Real in $(0,1]$}
+  {Rescaled distance to the nearest convergent in the Farey secant comparison.}
+  {}
+  {sec:diff}
+\ReaderAlias{sec:diff}{u_0}{u',v'}
+\ReaderSymbol{sec:diff}{w_j}
+  {Convex combination weight}{Positive real}
+  {Length weight $w_j$ expressing a secant slope as a convex average of elementary Farey slopes.}
+  {}
+  {sec:diff}
+\ReaderAlias{sec:diff}{w_j}{w_{j+1}}
+
+% ============================================================================
+% Section 6: Bi-Absolute Continuity, Sobolev Regularity, Scaling (sec:sobolev)
+% ============================================================================
+\ReaderUse{sec:sobolev}{paper-start}{T}
+\ReaderUse{sec:sobolev}{paper-start}{a}
+\ReaderUse{sec:sobolev}{paper-start}{c}
+\ReaderUse{sec:sobolev}{paper-start}{p}
+\ReaderUse{sec:sobolev}{paper-start}{D}
+\ReaderUse{sec:sobolev}{paper-start}{\delta}
+\ReaderUse{sec:sobolev}{paper-start}{G}
+\ReaderUse{sec:sobolev}{paper-start}{x}
+\ReaderUse{sec:sobolev}{paper-start}{W}
+\ReaderUse{sec:sobolev}{paper-start}{C}
+\ReaderUse{sec:sobolev}{paper-start}{I}
+\ReaderUse{sec:sobolev}{paper-start}{s}
+\ReaderUse{sec:sobolev}{paper-start}{m_-}
+\ReaderUse{sec:sobolev}{paper-start}{m_+}
+\ReaderUse{sec:sobolev}{paper-start}{h}
+\ReaderUse{sec:sobolev}{sec:intro}{y}
+\ReaderUse{sec:sobolev}{sec:intro}{t}
+\ReaderUse{sec:sobolev}{sec:intro}{r}
+\ReaderUse{sec:sobolev}{sec:intro}{p_n}
+\ReaderUse{sec:sobolev}{sec:intro}{q_n}
+\ReaderUse{sec:sobolev}{sec:intro}{a_n}
+\ReaderUse{sec:sobolev}{sec:intro}{\alpha_k}
+\ReaderUse{sec:sobolev}{sec:intro}{\beta_k}
+\ReaderUse{sec:sobolev}{sec:intro}{\Bcal}
+\ReaderUse{sec:sobolev}{sec:intro}{J}
+\ReaderUse{sec:sobolev}{sec:intro}{u}
+\ReaderUse{sec:sobolev}{sec:intro}{v}
+\ReaderUse{sec:sobolev}{sec:intro}{w}
+\ReaderUse{sec:sobolev}{sec:intro}{z}
+\ReaderUse{sec:sobolev}{sec:intro}{n}
+\ReaderUse{sec:sobolev}{sec:intro}{m}
+\ReaderUse{sec:sobolev}{sec:intro}{k}
+\ReaderUse{sec:sobolev}{sec:intro}{N}
+\ReaderUse{sec:sobolev}{sec:intro}{\varepsilon}
+\ReaderAlias{sec:sobolev}{p_n}{p_0,p_{N-1}}
+\ReaderAlias{sec:sobolev}{q_n}{q_{N-1}}
+\ReaderAlias{sec:sobolev}{a_n}{a_N}
+\ReaderAlias{sec:sobolev}{\alpha_k}{\alpha_n}
+\ReaderAlias{sec:sobolev}{\beta_k}{\beta_{n-1}}
+\ReaderAlias{sec:sobolev}{\Bcal}{\Bcal_{N-2}}
+\ReaderUse{sec:sobolev}{sec:intro}{A_\infty}
+\ReaderSymbol{sec:sobolev}{\mathcal{G}}
+  {Gauss map}{Continued-fraction shift map}
+  {Shift map $\mathcal{G}(y)=\{1/y\}$ on $(0,1)$, satisfying the two-step contraction $y\mathcal{G}(y)<1/2$.}
+  {}
+  {lem:brjuno-exp}
+\ReaderSymbol{sec:sobolev}{\tau}
+  {Exponential integrability parameter}{Real in $(0,1)$}
+  {Exponent in the Brjuno integral $\int_0^1 e^{\tau\mathcal{B}_N(y)}\,\mathrm dy<\infty$.}
+  {}
+  {lem:brjuno-exp}
+\ReaderAlias{sec:sobolev}{\tau}{\tau_0}
+\ReaderSymbol{sec:sobolev}{M_N}
+  {Exponential Brjuno moment}{Positive real}
+  {Integral $M_N(\tau)=\int_0^1 e^{\tau\mathcal{B}_N(y)}\,\mathrm dy$, uniformly bounded in $N$ for $\tau<1$.}
+  {}
+  {lem:brjuno-exp}
+\ReaderAlias{sec:sobolev}{M_N}{M_0,M_1,M_{N-2}}
+\ReaderSymbol{sec:sobolev}{M}
+  {Local numerator threshold}{Positive integer}
+  {Minimum convergent numerator inside a small cylinder neighborhood of an irrational $x_0$.}
+  {}
+  {sec:sobolev}
+\ReaderSymbol{sec:sobolev}{\zeta}
+  {Riemann zeta function}{Complex analytic function}
+  {Classical zeta value $\zeta(2-\tau)=\sum_{n\ge 1}n^{-(2-\tau)}$ in the two-step Gauss-map bound.}
+  {}
+  {lem:brjuno-exp}
+\ReaderSymbol{sec:sobolev}{T_N}
+  {Piecewise-linear Farey approximant}{Continuous increasing function}
+  {Piecewise-linear interpolation of $T$ on the depth-$N$ Farey partition, converging to $T$ in $W^{1,p_0}$.}
+  {}
+  {sec:sobolev}
+\ReaderAlias{sec:sobolev}{T_N}{T_N'}
+\ReaderSymbol{sec:sobolev}{N'}
+  {Refined partition depth}{Positive integer}
+  {Deeper Farey level used to test uniform integrability of $T_N'$.}
+  {}
+  {sec:sobolev}
+\ReaderSymbol{sec:sobolev}{E_k}
+  {Dyadic cylinder event}{Measurable subset}
+  {Auxiliary subset in the local Sobolev and scaling-spectrum covering argument.}
+  {}
+  {sec:sobolev}
+\ReaderSymbol{sec:sobolev}{x_0}
+  {Base irrational point}{Irrational number $>2$}
+  {Fixed irrational point around which arbitrarily high local $W^{1,M/2}$ regularity holds.}
+  {}
+  {sec:sobolev}
+\ReaderSymbol{sec:sobolev}{k_0}
+  {Threshold index}{Positive integer}
+  {Cutoff index in the finite open cover of a compact interval $I$.}
+  {}
+  {sec:sobolev}
+\ReaderSymbol{sec:sobolev}{C_{2k+1}^{k-1}}
+  {Odd-cycle power near threshold}{Circulant graph}
+  {Graph at ratio $(2k+1)/k=2+1/k$, whose exact theta value gives $T(2+h)=2+\frac{\pi^2}{8}h^2+O(h^3)$.}
+  {}
+  {sec:sobolev}
+\ReaderAlias{sec:sobolev}{C_{2k+1}^{k-1}}{\overline C_{2k+1}}
+
+% ============================================================================
+% Section 7: Large-n Divisor Identification and Computability (sec:large-n)
+% ============================================================================
+\ReaderUse{sec:large-n}{paper-start}{T}
+\ReaderUse{sec:large-n}{paper-start}{a}
+\ReaderUse{sec:large-n}{paper-start}{c}
+\ReaderUse{sec:large-n}{paper-start}{G}
+\ReaderUse{sec:large-n}{paper-start}{x}
+\ReaderUse{sec:large-n}{paper-start}{W}
+\ReaderUse{sec:large-n}{paper-start}{A_{\mathrm{Wilton}}}
+\ReaderUse{sec:large-n}{paper-start}{\varphi_2}
+\ReaderUse{sec:large-n}{sec:intro}{D_0}
+\ReaderUse{sec:large-n}{sec:intro}{y}
+\ReaderUse{sec:large-n}{sec:intro}{d}
+\ReaderUse{sec:large-n}{sec:intro}{B_2}
+\ReaderUse{sec:large-n}{sec:intro}{p_n}
+\ReaderUse{sec:large-n}{sec:intro}{q_n}
+\ReaderUse{sec:large-n}{sec:intro}{A_N}
+\ReaderUse{sec:large-n}{sec:intro}{u}
+\ReaderUse{sec:large-n}{sec:intro}{n}
+\ReaderUse{sec:large-n}{sec:intro}{m}
+\ReaderUse{sec:large-n}{sec:intro}{k}
+\ReaderUse{sec:large-n}{sec:intro}{N}
+\ReaderUse{sec:large-n}{sec:intro}{\varepsilon}
+\ReaderUse{sec:large-n}{sec:wilton-pgl2}{\sigma_k}
+\ReaderUse{sec:large-n}{sec:sobolev}{\zeta}
+\ReaderAlias{sec:large-n}{D_0}{\widehat D_0}
+\ReaderAlias{sec:large-n}{\sigma_k}{\sigma_n}
+\ReaderSymbol{sec:large-n}{\ell}
+  {Harmonic multiplier}{Positive integer}
+  {Integer factor $\ell$ in $m=k\ell$ converting the $B_2(\{ky\})/k^2$ sum into the divisor sum $d(m)/m^2$.}
+  {}
+  {prop:divisor}
+\ReaderSymbol{sec:large-n}{M}
+  {Large appended partial quotient}{Positive integer}
+  {Enormous partial quotient appended to a continued-fraction prefix to steer $T'(x_M)$ to any target $\lambda>0$.}
+  {}
+  {cor:turing-degrees}
+\ReaderSymbol{sec:large-n}{x_0}
+  {Target center point}{Real number $>2$}
+  {Target input in $(2,\infty)$ approximated by quadratic irrationals $x_M$.}
+  {}
+  {cor:turing-degrees}
+\ReaderSymbol{sec:large-n}{x_M}
+  {Quadratic irrational approximant}{Quadratic irrational $>2$}
+  {Number $[a_0;a_1,\dots,a_n,M,\overline{1}]$ approximating $x_0$ with prescribed derivative $\approx\lambda$.}
+  {}
+  {cor:turing-degrees}
+\ReaderSymbol{sec:large-n}{\lambda}
+  {Target sensitivity value}{Positive real number}
+  {Prescribed derivative value approximated by $T'(x_M)$ in Corollary 1.7.}
+  {}
+  {cor:turing-degrees}
+
+% ============================================================================
+% Section 8: Conclusions and Open Problems (sec:conclusions)
+% ============================================================================
+\ReaderUse{sec:conclusions}{paper-start}{T}
+\ReaderUse{sec:conclusions}{paper-start}{a}
+\ReaderUse{sec:conclusions}{paper-start}{c}
+\ReaderUse{sec:conclusions}{paper-start}{p}
+\ReaderUse{sec:conclusions}{paper-start}{b}
+\ReaderUse{sec:conclusions}{paper-start}{D}
+\ReaderUse{sec:conclusions}{paper-start}{\delta}
+\ReaderUse{sec:conclusions}{paper-start}{B}
+\ReaderUse{sec:conclusions}{paper-start}{\widetilde G}
+\ReaderUse{sec:conclusions}{paper-start}{x}
+\ReaderUse{sec:conclusions}{paper-start}{A_{\mathrm{Wilton}}}
+\ReaderUse{sec:conclusions}{paper-start}{C}
+\ReaderUse{sec:conclusions}{paper-start}{Q_*}
+\ReaderUse{sec:conclusions}{paper-start}{I}
+\ReaderUse{sec:conclusions}{paper-start}{m_-}
+\ReaderUse{sec:conclusions}{paper-start}{R}
+\ReaderUse{sec:conclusions}{paper-start}{h}
+\ReaderUse{sec:conclusions}{paper-start}{\varphi_2}
+\ReaderUse{sec:conclusions}{sec:intro}{\Lambda}
+\ReaderUse{sec:conclusions}{sec:intro}{P_{a/c}}
+\ReaderUse{sec:conclusions}{sec:intro}{t}
+\ReaderUse{sec:conclusions}{sec:intro}{r}
+\ReaderUse{sec:conclusions}{sec:intro}{B_2}
+\ReaderUse{sec:conclusions}{sec:intro}{\widetilde H}
+\ReaderUse{sec:conclusions}{sec:intro}{K}
+\ReaderUse{sec:conclusions}{sec:intro}{S_3}
+\ReaderUse{sec:conclusions}{sec:intro}{g}
+\ReaderUse{sec:conclusions}{sec:intro}{\Dcal_g}
+\ReaderUse{sec:conclusions}{sec:intro}{\psi_g}
+\ReaderUse{sec:conclusions}{sec:intro}{k}
+\ReaderUse{sec:conclusions}{sec:intro}{j}
+\ReaderUse{sec:conclusions}{sec:intro}{\varepsilon}
+\ReaderUse{sec:conclusions}{sec:large-n}{\lambda}
+\ReaderSymbol{sec:conclusions}{C_j}
+  {Higher-order transfer coefficient}{Analytic function of $\delta$}
+  {Conjectured coefficient of $D^{-2j}$ in the all-orders Farey transfer expansion, with $C_1(\delta)=-\frac{\pi^2}{18}\delta+O(\delta^2)$.}
+  {}
+  {sec:conclusions}
+\ReaderAlias{sec:conclusions}{C_j}{C_1}
+\ReaderSymbol{sec:conclusions}{c_-}
+  {Tail distribution constant}{Positive constant}
+  {Leading coefficient in the conjectured weak-$L^{m_-(I)/2}$ tail law for $T'$.}
+  {}
+  {sec:conclusions}
+\ReaderSymbol{sec:conclusions}{B_k}
+  {Higher-order sine moment}{Positive real}
+  {Moment $\int_0^1 P_{a/c}(t)\sin^{2k}(\pi t)\,\mathrm dt$ for general extremal Fourier problems.}
+  {}
+  {sec:conclusions}
+\ReaderSymbol{sec:conclusions}{\theta}
+  {Extremal Fourier angle}{Real variable}
+  {Parameter in open problems on general trigonometric-product renormalization.}
+  {}
+  {sec:conclusions}
+\ReaderAlias{sec:conclusions}{m_-}{m_\pm}
+
+% ============================================================================
+% Appendix A: Computational verification (app:verification)
+% ============================================================================
+\ReaderUse{app:verification}{paper-start}{a}
+\ReaderUse{app:verification}{paper-start}{p}
+\ReaderUse{app:verification}{paper-start}{\delta}
+\ReaderUse{app:verification}{paper-start}{G}
+\ReaderUse{app:verification}{paper-start}{x}
+\ReaderUse{app:verification}{paper-start}{R}
+\ReaderUse{app:verification}{paper-start}{Q_*}
+\ReaderUse{app:verification}{sec:intro}{\Lambda}
+\ReaderUse{app:verification}{sec:intro}{y}
+\ReaderUse{app:verification}{sec:intro}{\Dcal_g}
+\ReaderUse{app:verification}{sec:intro}{T_1}
+\ReaderUse{app:verification}{sec:intro}{n}
+\ReaderUse{app:verification}{sec:sobolev}{\mathcal{G}}

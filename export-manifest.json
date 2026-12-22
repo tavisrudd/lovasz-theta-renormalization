@@ -1,0 +1,255 @@
+{
+  "content_sha256": "cc66df5f945ed7c4fd9d273d815ea30b1b5cf35c5b2bd8aac47d36ccc3e0dbe7",
+  "excluded_path_count": 1,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": ".nojekyll",
+      "role": "export-support",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_blob": null
+    },
+    {
+      "bytes": 1807,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "daa2a59461bb5260c305e67683a81a78cc14bd424f75c06b7defaeeae793496b",
+      "source_blob": "1f4f86d379b7fc663b64765241fbee324f30fb98"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 476,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "02680ce5793c5f1ffa8760867f8c10bb4b4f5c89d450a9ec0d042b84aef998aa",
+      "source_blob": "fd92dc075e72136206dee582eae1dca5a753cb5e"
+    },
+    {
+      "bytes": 436,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "d391e6e32313fd7a1cd85dada9ee3d4d9f1a82a278e7b3a4e2caf5a413632d81",
+      "source_blob": null
+    },
+    {
+      "bytes": 2782,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "d12f144a2eab5d93d99883d09c95e296cf7a0a1b97a7f13dcc24cfe00c5fac40",
+      "source_blob": "d5899b064038806561784bbe5738f3e58a445743"
+    },
+    {
+      "bytes": 469,
+      "mode": "100644",
+      "path": "disclosure.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4228a0cb1a85cb8cdc77bec5c30e731d1207fb0926cd69f17f55ad2af7829c8d",
+      "source_blob": "b1bc9cc4d4790914fc9e25933683acc4affd25ec"
+    },
+    {
+      "bytes": 31317,
+      "mode": "100644",
+      "path": "figures/fig1_divisor_collapse.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "21a0c22650bac62b0c93951905d17422a8403813d8e325d39b333022c722eb3a",
+      "source_blob": "615712ef64ca813f98f6f9bab2e3f9138e86d2b5"
+    },
+    {
+      "bytes": 27571,
+      "mode": "100644",
+      "path": "figures/fig2_pentagon_cusps.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "a7ccadc38596130d45c72ff6c1af4b8db7f040a85fa705439352f5ed67c49827",
+      "source_blob": "e61dbf0a0b0f4bb46f2fedabff42bca801c64fab"
+    },
+    {
+      "bytes": 26892,
+      "mode": "100644",
+      "path": "figures/fig3_transfer_collapse.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "16108404d2ab5c7de1ff53da2c59d1774645a25f623224d98f3e6db285bc5b51",
+      "source_blob": "e122e022fad7332400bba4c9782ef95d8554b314"
+    },
+    {
+      "bytes": 29304,
+      "mode": "100644",
+      "path": "figures/fig4_theta_vs_staircase.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "a80e42f3f0e0b95ec897eda0679a2d470102fce31df07e809e2f020b727f25bc",
+      "source_blob": "7f2fa9931cb6ab41a62827a47d597e3da5fb9c63"
+    },
+    {
+      "bytes": 33633,
+      "mode": "100644",
+      "path": "figures/fig5_singularity_subtractions.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "e0ef30b3cac6fd08439c4527556f9c0a1c9dfa88388dd2a136e858fc4bf510d9",
+      "source_blob": "2e8b14041c54dc51ac16d78255a19a4a7ccf1e50"
+    },
+    {
+      "bytes": 23334,
+      "mode": "100644",
+      "path": "figures/fig6_pgl2_continuous_defect.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "68fc3ff54cb05a583a7adf4c8797dc65237a65219de95507f079aa74309c4263",
+      "source_blob": "1891f1091427b0f5cbf2ceff172b4abd9020ce19"
+    },
+    {
+      "bytes": 19022,
+      "mode": "100644",
+      "path": "figures/generate_figures.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "370f6c056bdde1753d47710ee0aa7de0baa1747cc20e9b35537b824b717d2efe",
+      "source_blob": "b89c131df5ee9075cca9c4054e8153aee64c73b8"
+    },
+    {
+      "bytes": 112,
+      "mode": "100644",
+      "path": "interactive/drawings.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "fe1c95397396fa04b7890406745c94f8769fccd43ae57c03aab153c045359a8e",
+      "source_blob": "2d37bfada9fe4a81c1c26b98097e3e9cee7f91b3"
+    },
+    {
+      "bytes": 2988,
+      "mode": "100644",
+      "path": "interactive/drawings.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "8a7655bc82a3ab118979dd3593dc502327be1bb1aa01c9bbe26648a5684e01b7",
+      "source_blob": "151e4059c27fdb7a446b4420ad5e1fd7b8891cd1"
+    },
+    {
+      "bytes": 1723,
+      "mode": "100644",
+      "path": "interactive/figure.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "e068f63d4e11a0dc5fbb12e6bc4c2f6ad1b6a22e9993b408a6f21df1399753f9",
+      "source_blob": "91c66b8d87ee027ce0d59ee39d805a4df754846e"
+    },
+    {
+      "bytes": 1089,
+      "mode": "100644",
+      "path": "interactive/figure.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9617e5a5dae88c8a30be63ec21c8d47adccf95db42c14bfba00a08848f244a51",
+      "source_blob": "5dea254787820c6fff15ea49c1c69852c332fc1a"
+    },
+    {
+      "bytes": 21751,
+      "mode": "100644",
+      "path": "interactive/figure.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "dcde550212becb247c2eece28e4bc49b97a09ea4ee50bf5b3261e8abd8bbbde1",
+      "source_blob": "bc870e680268a10c99c07767f66ebf687ff2b3aa"
+    },
+    {
+      "bytes": 672987,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "ad8b24532e62cd3fa823ba1e5deb6c34ab34ee38eb3efbc8ba9800e4aac63734",
+      "source_blob": "76624518331a8123743d957ce7c9306bbcce5895"
+    },
+    {
+      "bytes": 69019,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "ac52aa524ca24de04080f4c2f69b18a7fd62cd7240270b143f5a467ca25c201c",
+      "source_blob": "0e0d09839584b8ce87255b423b9353e6730c5e5c"
+    },
+    {
+      "bytes": 51431,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "38cfc47ecbc398eaa63d624f993502705b2ab216040ced0cdf98bb93a2e7f55c",
+      "source_blob": "c787b4ae129f856ae0832790ce40a4a3c80d9238"
+    },
+    {
+      "bytes": 7332,
+      "mode": "100644",
+      "path": "overview.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "c91456330c0de1c8d56e123c84070c537ec585eb59d5af04c69072cefda2cfcc",
+      "source_blob": "91ef6a2c6a77cc3a535d36dc00f24a5137a61418"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 1512,
+      "mode": "100644",
+      "path": "verification/README.md",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "64eff504cf81af58bc97f63171f3f94e4097bea348c5bd0ba92934f0776d834a",
+      "source_blob": "1ee40d3add0f62fe3525285b97727ffad076a461"
+    },
+    {
+      "bytes": 6792,
+      "mode": "100644",
+      "path": "verification/verify_all.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "7e7aa79b5fa07f12165f5f719a7a6d59cfe8f11fe1a6fb723f9caba819b86bf6",
+      "source_blob": "a4647872b6e91db44b185713fc830a8bbdd03284"
+    }
+  ],
+  "github": "tavisrudd/lovasz-theta-renormalization",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "lovasz-theta-renormalization",
+  "schema_version": 1
+}
