@@ -229,8 +229,9 @@ For the continuous extension $T$ of the varying-size cycle-power family:
 \]
 with all computably enumerable degrees realized at computable Brjuno numbers (and identically for $(T^{-1})'(T(x))$).
 \item[(ii)] The graph $\{(x,T'(x)):x>2\text{ quadratic irrational}\}$ is dense in $(2,\infty)\times[0,\infty)$.
+\item[(iii)] On every nonempty open interval $I\subset(2,\infty)$, the map $x\mapsto T'(x)$ sends the computable Brjuno numbers in $I$ surjectively onto all positive computable real numbers. In particular, every such interval contains computable Brjuno inputs $x$ at which $T'(x)\in(0,\infty)$ is a computable Liouville number, hence not a Siegel $E$-value~\cite[Corollary~3]{FR24}.
 \end{enumerate}
-\end{corollary}\uses{thm:farey-transfer, thm:wilton-decomp, thm:diff-classification, thm:sobolev-ac}\ReaderCites{Yam}
+\end{corollary}\uses{thm:farey-transfer, thm:wilton-decomp, thm:diff-classification, thm:sobolev-ac}\ReaderCites{Yam, FR24}
 
 \section{Cyclotomic Algebra and Uniform \texorpdfstring{$O(a/p^2)$}{O(a/p\texttwosuperior)} Farey Transfer}\label{sec:transfer}
 
@@ -538,6 +539,15 @@ Since $\{u\}(1-\{u\})=\frac16 - B_2(\{u\}) = \frac16 - \frac{1}{\pi^2}\sum_{\ell
 \emph{Part~(i).} The function $T$ is computable on $[2,\infty)$ because $T(a/c)$ is explicitly computable via~\eqref{eq:bpt} and $T$ is continuous and strictly increasing. At any computable irrational $x>2$, its continued fraction is computable, and the uniform tail bound $|A_{\mathrm{Wilton}}(x)-A_N(x)|=O(1/p_N)$ of Theorem~\ref{thm:wilton-decomp} makes $A_{\mathrm{Wilton}}(x)$ computable. When $W(\{x\})$ converges, Theorem~\ref{thm:diff-classification}(i) gives $T'(x)=2\exp(A_{\mathrm{Wilton}}(x)-\frac{2}{x}W(\{x\}))$; since this map is computably invertible in $W(\{x\})$, we have $T'(x)\equiv_T W(\{x\})\equiv_T (T^{-1})'(T(x))$. Applying Yampolsky's classification~\cite[Theorem~1.4]{Yam} (which realizes every Turing degree $\mathbf d\le\mathbf 0'$ as $\deg_T W(\{x\})$ at a computable Wilton number in every open interval, and every c.e.\ degree at a computable Brjuno number) yields~(i).
 
 \emph{Part~(ii).} Given $(x_0,\lambda)\in(2,\infty)\times(0,\infty)$ and $\varepsilon>0$, choose a sufficiently deep rational convergent $p_n/q_n$ of $x_0$ (with parity chosen so $\sigma_n$ has the required sign) and append one large partial quotient $M\in\N$ followed by an infinite tail of ones. The resulting number $x_M$ is quadratic irrational, lies within $\varepsilon$ of $x_0$, and by Theorem~\ref{thm:farey-transfer}(ii) satisfies $\log T'(x_M)=\log(2G(p_n/q_n))-\frac{2\sigma_n}{p_n}\log M+O(1/p_n)$. As $p_n\to\infty$, the spacing $\frac{2}{p_n}\log\frac{M+1}{M}$ becomes arbitrarily fine, establishing density in $(2,\infty)\times[0,\infty)$.
+
+\emph{Part~(iii).} Fix a nonempty open interval $I\subset(2,\infty)$ and any computable $\gamma\in(0,\infty)$. We first record the early-term stability of $W_N$: if two irrationals $x,y\in I$ share the continued-fraction prefix $[a_0;a_1,\dots,a_N]$, then $|x-y|\le (q_Nq_{N+1})^{-1}$. Since $\beta_k=(q_{k+1}+\alpha_{k+1}q_k)^{-1}\in[\frac{1}{2q_{k+1}},\frac{1}{q_{k+1}}]$ and $|\beta_k(x)-\beta_k(y)|\le q_k|x-y|$, we have $|\log(\beta_k(x)/\beta_k(y))|\ll q_kq_{k+1}/(q_Nq_{N+1})$ for $0\le k\le N-1$. Using $\alpha_k=\beta_k/\beta_{k-1}$ and $\beta_{k-1}\le 1/q_k$ gives
+\[
+ \beta_{k-1}\left|\log\frac{\alpha_k(x)}{\alpha_k(y)}\right| + |\beta_{k-1}(x)-\beta_{k-1}(y)|\log\frac{1}{\alpha_k(x)}
+ \ll \frac{q_{k+1}}{q_Nq_{N+1}} \qquad (0\le k\le N-1).
+\]
+Since $q_{k+2}\ge 2q_k$ for every continued fraction, $\sum_{k=0}^{N-1}q_{k+1}\le 3q_N$, whence $|W_N(\{x\})-W_N(\{y\})|=O(1/q_{N+1})=O_I(1/p_N)$. Combining this bound with Theorem~\ref{thm:wilton-decomp} and Theorem~\ref{thm:farey-transfer}(ii) gives a fixed integer constant $C_0'\ge 1$ (depending only on $I$) controlling the combined $O(1/p_n)$ error.
+
+By Part~(ii), choose a finite prefix $w_0$ whose cylinder lies in $I$ with $|\log T'(w_0\overline{1})-\log\gamma|<\frac12$. Inductively at stage $k\ge 1$, assuming $|\log T'(x^{(k-1)})-\log\gamma|<2^{-k}$ for $x^{(k-1)}=w_{k-1}\overline{1}$, compute a rational $d_k$ approximating $\Delta_k:=\log\gamma-\log T'(x^{(k-1)})$ to additive error $2^{-k-4}$. If $|d_k|<\frac{3}{8}2^{-k}$ (so $|\Delta_k|<\frac{7}{16}2^{-k}$), choose $L_k\ge 2$ with $C_0'/p_{n_k}<2^{-k-4}$ ($n_k=|w_{k-1}|+L_k$) and set $w_k:=w_{k-1}1^{L_k}$. Otherwise $|d_k|\ge\frac{3}{8}2^{-k}$ (so $|\Delta_k|>2^{-k-2}$ and $\operatorname{sgn}(d_k)=\operatorname{sgn}(\Delta_k)$); choose $L_k\ge 2$ of parity matching $-\sigma_{n_k}=\operatorname{sgn}(d_k)$ with $C_0'/p_{n_k}<2^{-k-4}$, set $M_k:=\lfloor\exp(\frac{p_{n_k}}{2}|d_k|)\rfloor\ge 2$, and set $w_k:=w_{k-1}1^{L_k}M_k$. In both cases $|\log T'(w_k\overline{1})-\log\gamma|<2^{-k-1}$, and the stage-$k$ Brjuno contribution is $O(1/q_{|w_{k-1}|})+O(|d_k|)=O(2^{-k})$. Thus $x=\lim_{k\to\infty} w_k\in I$ is a computable Brjuno number, and by early-term stability and Theorem~\ref{thm:wilton-decomp}, $T'(x)=\lim_{k\to\infty} T'(w_k\overline{1})=\gamma$. Taking $\gamma=\sum_{m=1}^\infty 10^{-m!}$ gives a computable Liouville derivative, which cannot be a Siegel $E$-value by~\cite[Corollary~3]{FR24}.
 \end{proof}
 
 \section{Conclusions and Open Problems}\label{sec:conclusions}
@@ -610,6 +620,11 @@ J. Lond. Math. Soc. (2026), \href{https://arxiv.org/abs/2503.08206}{arXiv:2503.0
 \bibitem{dBBZ} D. de Boer, P. Buys, and J. Zuiddam,
 \emph{The asymptotic spectrum distance, graph limits, and the Shannon capacity},
 \href{https://arxiv.org/abs/2404.16763}{arXiv:2404.16763}.
+
+\bibitem{FR24} S. Fischler and T. Rivoal,
+\emph{Values of $E$-functions are not Liouville numbers},
+J. \'Ec. polytech. Math. 11 (2024), 1--18,
+\href{https://doi.org/10.5802/jep.249}{doi:10.5802/jep.249}.
 
 \bibitem{GH25} D. Gayfulin and M. Hauke,
 \emph{Hausdorff dimension estimates for Sudler products with positive lower bound},
