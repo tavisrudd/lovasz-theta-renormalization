@@ -1,5 +1,7 @@
 # Arithmetic Renormalization of Lovász Theta: Sudler Products, Multiplicative Wilton Theory, and Modular Reciprocity
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25539194-blue.svg)](https://doi.org/10.5281/zenodo.25539194) · Originally published 2026-12-22 ([10.5281/zenodo.25539195](https://doi.org/10.5281/zenodo.25539195))
+
 **Tavis Rudd** · December 2026 · [Read the paper (PDF)](https://tavisrudd.github.io/lovasz-theta-renormalization/main.pdf)
 
 ## Overview
@@ -30,6 +32,10 @@ and manuscript drafting and revision. The author checked the resulting
 arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content.
 
+## Citation
+
+Tavis Rudd, *Arithmetic Renormalization of Lovász Theta: Sudler Products, Multiplicative Wilton Theory, and Modular Reciprocity*, December 2026. DOI: [10.5281/zenodo.25539194](https://doi.org/10.5281/zenodo.25539194).
+
 ## License
 
-CC BY 4.0 (see `.zenodo.json`).
+Creative Commons Attribution 4.0 International. [License text](LICENSE)
