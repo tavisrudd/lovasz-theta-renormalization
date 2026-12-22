@@ -15,13 +15,12 @@
   "fig:pentagon-cusps": {
     "kind": "svg",
     "number": 2,
-    "clip": [84, 76, 510, 290],
+    "clip": [84, 76, 510, 275],
     "alt": "Two panels showing (a) the asymmetric kink of T(r) at the pentagon point (5/2, sqrt(5)), and (b) log-log cusp scaling h^{3/5} vs h^{7/5} at 5/2 alongside h^{5/7} vs h^{9/7} at 7/3.",
     "file": "fig2-pentagon-cusps.svg",
     "stylesheet": "drawings.css",
     "symbols": {
-      "T\\(r\\)": ["paper-start", "T"],
-      "C5": ["sec:intro", "C_5"]
+      "T\\(r\\)": ["paper-start", "T"]
     }
   },
   "fig:transfer-collapse": {
