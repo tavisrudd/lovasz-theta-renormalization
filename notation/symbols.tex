@@ -92,8 +92,8 @@
   {}
   {thm:wilton-decomp}
 \ReaderSymbol{paper-start}{A_{\mathrm{Wilton}}}
-  {Renormalized Wilton correction}{Bounded irrational function}
-  {Limit $A_{\mathrm{Wilton}}(x)=\lim_{N\to\infty}(\log G(p_N/q_N)+\frac{2}{x}W_N(\{x\}))$, continuous at every irrational $x>2$ with rational jump $J(a)$.}
+  {Renormalized Wilton correction}{Locally bounded irrational function}
+  {Limit $A_{\mathrm{Wilton}}(x)=\lim_{N\to\infty}(\log G(p_N/q_N)+\frac{2}{x}W_N(\{x\}))$, locally bounded and continuous at every irrational $x>2$ with rational jump $J(a)$.}
   {}
   {thm:wilton-decomp}
 \ReaderSymbol{paper-start}{C}
@@ -193,14 +193,23 @@
 \ReaderUse{sec:intro}{paper-start}{s}
 \ReaderUse{sec:intro}{paper-start}{m_-}
 \ReaderUse{sec:intro}{paper-start}{m_+}
-\ReaderUse{sec:intro}{paper-start}{R}
+\ReaderSymbol{sec:intro}{R}
+  {Arithmetic Sudler staircase or interval upper endpoint}{Monotone pure-jump function or real number $>2$}
+  {Pure-jump limit $R(x)=2\prod_{k=1}^\infty(1-\frac{2}{\lfloor kx\rfloor(\lfloor kx\rfloor+1)})\in[1,2]$ of $R_{\mathbb{Q}}(a/c)=S_{2c}(\zeta)/S_c(\zeta)^2$, or upper endpoint $R>2$ of $[2,R]$ in $m_-([2,R])$ and $C^{0,\alpha}([2,R])$.}
+  {}
+  {thm:staircase}
+\ReaderAlias{sec:intro}{R}{R_{\Q}}
 \ReaderSymbol{sec:intro}{\zeta}
   {Unit-circle point or Riemann zeta}{Point on $S^1$ or analytic function}
   {Unit-circle point $\zeta\in S^1$ (in particular a primitive $a$-th root of unity $e^{2\pi ip/a}$ or $e^{2\pi ic^{-1}/a}$) in $S_n(\zeta)$, or the Riemann zeta function in $\zeta(3)$ and $\zeta(2m+1)$.}
   {}
   {thm:farey-transfer}
 \ReaderUse{sec:intro}{paper-start}{\mu}
-\ReaderUse{sec:intro}{paper-start}{\alpha}
+\ReaderSymbol{sec:intro}{\alpha}
+  {Multifractal level or uniform Hölder exponent}{Real number in $[0,3/2]$ or $(0,1]$}
+  {Target Hölder level $\alpha\in[0,3/2]$ in $\dim_H\{x>2:h_F(x)=\alpha\}=2\alpha/3$, or uniform Hölder exponent $\alpha\in(0,1]$ in $C^{0,\alpha}$ for $T$ and $T^{-1}$.}
+  {}
+  {thm:staircase}
 \ReaderSymbol{sec:intro}{P_{a/c}}
   {Bachoc–Pêcher–Thiéry polynomial}{Even trigonometric polynomial}
   {Extremal polynomial $P_{a/c}(t)=\prod_{j=1}^{c-1}(1-\sin^2(\pi t)/\sin^2(\pi r_j/a))$ of degree $c-1$, nonnegative on the $a$-grid.}
@@ -217,8 +226,8 @@
   {}
   {eq:bpt}
 \ReaderSymbol{sec:intro}{r}
-  {Rational argument}{Rational number $>2$}
-  {Reduced rational point $r=a/c>2$ at which local cusp asymptotics, jumps, or one-sided limits are evaluated.}
+  {Parameter argument or Pochhammer length}{Real number $>2$ or positive integer}
+  {Real argument $r\to a/c$ in local cusp asymptotics, reduced rational point $r=a/c>2$ for jumps and one-sided limits, or finite length $r$ in $(e(\gamma x))_r$.}
   {}
   {eq:local-cusp}
 \ReaderAlias{sec:intro}{r}{r_0,r^+,r^-,r^\sigma,r^\pm}
@@ -321,8 +330,8 @@
   {}
   {thm:wilton-decomp}
 \ReaderSymbol{sec:intro}{F}
-  {Logarithmic staircase}{Monotone pure-jump function}
-  {Defined by $F(x)=\log R(x)$, with pointwise Hölder exponent $h_F(x)=3/\mu(x)$.}
+  {Logarithmic staircase or generic function}{Monotone pure-jump function or real function}
+  {Defined by $F(x)=\log R(x)$ with pointwise Hölder exponent $h_F(x)=3/\mu(x)$, or a generic function acted on by the weight-$-1$ defect operator $\mathcal{D}_g$.}
   {}
   {thm:staircase}
 \ReaderSymbol{sec:intro}{h_F}
@@ -377,8 +386,8 @@
   {}
   {thm:pgl2-defects}
 \ReaderSymbol{sec:intro}{U}
-  {Admissible modular domain}{Open interval in $(2,\infty)$}
-  {Open interval $U\subset(2,\infty)$ on which $g(U)\subset(2,\infty)$ for a given $g\in\mathrm{PGL}_2(\mathbb{Z})$.}
+  {Open subset above two}{Open interval or nonempty open set in $(2,\infty)$}
+  {Admissible open interval $U\subset(2,\infty)$ with $g(U)\subset(2,\infty)$ for $g\in\mathrm{PGL}_2(\mathbb{Z})$, or an arbitrary nonempty open set $U\subset(2,\infty)$ in $T'\notin A_\infty(U)$.}
   {}
   {thm:pgl2-defects}
 \ReaderSymbol{sec:intro}{\Dcal_g}
@@ -832,7 +841,11 @@
 \ReaderUse{sec:wilton-pgl2}{sec:intro}{z}
 \ReaderUse{sec:wilton-pgl2}{sec:intro}{q}
 \ReaderUse{sec:wilton-pgl2}{sec:intro}{k}
-\ReaderUse{sec:wilton-pgl2}{sec:intro}{m}
+\ReaderSymbol{sec:wilton-pgl2}{m}
+  {Terminal continued-fraction index}{Positive integer}
+  {Index of the terminal complete quotient $\alpha_m\to 1$ in the longer finite continued-fraction expansion of a rational.}
+  {}
+  {sec:wilton-pgl2}
 \ReaderUse{sec:wilton-pgl2}{sec:intro}{N}
 \ReaderUse{sec:wilton-pgl2}{sec:intro}{\varepsilon}
 \ReaderAlias{sec:wilton-pgl2}{p_n}{p_0,p_1,p_k,p_{k+1},p_{k-1},p_M}
@@ -915,7 +928,6 @@
   {Farey interval $I=[u/v,u'/v']$ undergoing peeling in the finite-depth bootstrap.}
   {}
   {prop:secant}
-\ReaderUse{sec:diff}{paper-start}{R}
 \ReaderSymbol{sec:diff}{h}
   {Auxiliary smooth weight}{Compactly supported smooth function}
   {Smooth function $h(y)=\rho(y)y^2/\sin^2(\pi y)\in C^\infty_c(\mathbb{R})$ satisfying $\psi_2''(\xi)=2\pi^2\widehat h(\xi)$.}
@@ -1105,10 +1117,10 @@
 \ReaderUse{sec:sobolev}{paper-start}{a}
 \ReaderUse{sec:sobolev}{paper-start}{c}
 \ReaderSymbol{sec:sobolev}{p}
-  {Endpoint integrability exponent}{Positive real number}
-  {Integrability exponent $p<1/\varepsilon$ in $T'\in L^p([2,2+\varepsilon])$.}
+  {Endpoint or Lorentz integrability exponent}{Positive real number}
+  {Integrability exponent $p>0$ with $p<1/\varepsilon$ in $T'\in L^p([2,2+\varepsilon])$, or Lorentz exponent $p>1$ in the weak-$L^p$ H\"older bound.}
   {}
-  {sec:sobolev}
+  {thm:sobolev-ac}
 \ReaderUse{sec:sobolev}{paper-start}{D}
 \ReaderSymbol{sec:sobolev}{\delta}
   {Neighborhood radius}{Positive real number}
@@ -1124,7 +1136,11 @@
   {}
   {sec:sobolev}
 \ReaderUse{sec:sobolev}{paper-start}{I}
-\ReaderUse{sec:sobolev}{paper-start}{s}
+\ReaderSymbol{sec:sobolev}{s}
+  {Integrability exponent or tail threshold}{Positive real number}
+  {Lebesgue or Sobolev exponent in $T'\in L^s(I)$ and $T^{-1}\in W^{1,s}(T(I))$, or threshold variable $s>0$ in $F_+(s)=\operatorname{meas}\{x\in I:T'(x)<s\}$.}
+  {}
+  {thm:sobolev-ac}
 \ReaderUse{sec:sobolev}{paper-start}{m_-}
 \ReaderUse{sec:sobolev}{paper-start}{m_+}
 \ReaderUse{sec:sobolev}{paper-start}{h}
@@ -1146,8 +1162,8 @@
 \ReaderUse{sec:sobolev}{sec:intro}{\beta_k}
 \ReaderUse{sec:sobolev}{sec:intro}{\Bcal}
 \ReaderSymbol{sec:sobolev}{J}
-  {Depth-N Gauss cylinder}{Closed interval}
-  {Depth-$N$ continued-fraction cylinder $J=I(a_1,\dots,a_N)\subset I$ on which $T_N$ is linear.}
+  {Gauss cylinder or subinterval}{Interval}
+  {Depth-$N$ closed Gauss cylinder $J=I(a_1,\dots,a_N)\subset I$, a connected component of $I\setminus\bigcup_i(r_i-\delta,r_i]$, or a general interval in the Lorentz H\"older bound.}
   {}
   {sec:sobolev}
 \ReaderSymbol{sec:sobolev}{u}
@@ -1155,7 +1171,11 @@
   {Two-step Gauss iterate $u=\mathcal{G}^2(y)\in(0,1)$ in Lemma~\ref{lem:brjuno-exp}, or left endpoint of the compact interval $I=[u,v]$.}
   {}
   {lem:brjuno-exp}
-\ReaderUse{sec:sobolev}{sec:intro}{v}
+\ReaderSymbol{sec:sobolev}{v}
+  {Interval right endpoint}{Real number $>2$}
+  {Right endpoint of the compact parameter interval $I=[u,v]\subset(2,\infty)$.}
+  {}
+  {thm:sobolev-ac}
 \ReaderSymbol{sec:sobolev}{w}
   {Fractional remainder variable}{Real number in $(0,1)$}
   {Fractional part $w\in(0,1)$ in the substitution $t=(k+w)^{-1}$.}
@@ -1177,7 +1197,11 @@
   {Index of a Gauss cylinder $[2+\frac{1}{k+1},2+\frac{1}{k}]$, partial quotient in $t=(k+w)^{-1}$, dyadic shell $E_k$, or odd-cycle power $C_{2k+1}^{k-1}$.}
   {}
   {sec:sobolev}
-\ReaderUse{sec:sobolev}{sec:intro}{N}
+\ReaderSymbol{sec:sobolev}{N}
+  {Truncation depth}{Nonnegative integer}
+  {Truncation depth $N\ge 0$ of $\mathcal{B}_N$ and $M_N$ in Lemma~\ref{lem:brjuno-exp}, or partition depth $N\ge 2$ of the piecewise-linear approximant $T_N$.}
+  {}
+  {lem:brjuno-exp}
 \ReaderUse{sec:sobolev}{sec:intro}{\varepsilon}
 \ReaderAlias{sec:sobolev}{p_n}{p_{N-1}}
 \ReaderSymbol{sec:sobolev}{p_0}
@@ -1209,8 +1233,8 @@
   {lem:brjuno-exp}
 \ReaderAlias{sec:sobolev}{M_N}{M_0,M_1,M_{N-2}}
 \ReaderSymbol{sec:sobolev}{M}
-  {Arbitrary numerator threshold}{Real number $>2$}
-  {Arbitrary real threshold $M>2$ excluding rationals with numerator $\le M$ from $I=[x-\delta,x+\delta]$ so that $T',(T')^{-1}\in L^{M/2}(I)$.}
+  {Numerator threshold or tail cutoff multiplier}{Real number $>2$}
+  {Arbitrary numerator threshold $M>2$ excluding rationals with numerator $\le M$ from $I=[x-\delta,x+\delta]$ in Part~(iii), or Pareto-tail cutoff multiplier $M>2$ in Part~(v).}
   {}
   {sec:sobolev}
 \ReaderSymbol{sec:sobolev}{\zeta}
@@ -1230,13 +1254,13 @@
   {}
   {sec:sobolev}
 \ReaderSymbol{sec:sobolev}{x_0}
-  {Base irrational point}{Irrational number $>2$}
-  {Fixed irrational point around which arbitrarily high local $W^{1,M/2}$ regularity holds.}
+  {Arbitrary irrational point}{Irrational number $>2$}
+  {Arbitrary irrational point $x_0\in I$ in the Part~(ii) compactness argument for fixed $s<m_\pm(I)/2$.}
   {}
   {sec:sobolev}
 \ReaderSymbol{sec:sobolev}{k_0}
-  {Threshold index}{Positive integer}
-  {Cutoff index in the finite open cover of a compact interval $I$.}
+  {Lower index cutoff}{Positive integer}
+  {Lower summation or cylinder index cutoff for $k$ in Parts~(ii), (iv), and~(v).}
   {}
   {sec:sobolev}
 \ReaderSymbol{sec:sobolev}{C_{2k+1}^{k-1}}
@@ -1268,9 +1292,17 @@
 \ReaderUse{sec:large-n}{sec:intro}{p_n}
 \ReaderUse{sec:large-n}{sec:intro}{q_n}
 \ReaderUse{sec:large-n}{sec:intro}{A_N}
-\ReaderUse{sec:large-n}{sec:intro}{u}
+\ReaderSymbol{sec:large-n}{u}
+  {Bernoulli-polynomial argument}{Real number}
+  {Real argument $u=ky$ in $\{u\}(1-\{u\})=\frac16-B_2(\{u\})$.}
+  {}
+  {prop:divisor}
 \ReaderUse{sec:large-n}{sec:intro}{n}
-\ReaderUse{sec:large-n}{sec:intro}{m}
+\ReaderSymbol{sec:large-n}{m}
+  {Fourier frequency, divisor index, or series index}{Nonzero integer}
+  {Nonzero integer frequency $m\in\mathbb{Z}\setminus\{0\}$ in $\widehat{D_0}(m)=-d(|m|)/(\pi^2 m^2)$, positive divisor index $m=k\ell$, or summation index $m\ge 1$ in $\gamma=\sum_{m=1}^\infty 10^{-m!}$.}
+  {}
+  {prop:divisor}
 \ReaderUse{sec:large-n}{sec:intro}{k}
 \ReaderUse{sec:large-n}{sec:intro}{N}
 \ReaderUse{sec:large-n}{sec:intro}{\varepsilon}
@@ -1324,8 +1356,6 @@
 \ReaderUse{sec:conclusions}{paper-start}{A_{\mathrm{Wilton}}}
 \ReaderUse{sec:conclusions}{paper-start}{C}
 \ReaderUse{sec:conclusions}{paper-start}{Q_*}
-\ReaderUse{sec:conclusions}{paper-start}{I}
-\ReaderUse{sec:conclusions}{paper-start}{m_-}
 \ReaderUse{sec:conclusions}{paper-start}{R}
 \ReaderUse{sec:conclusions}{paper-start}{h}
 \ReaderUse{sec:conclusions}{paper-start}{\varphi_2}
@@ -1348,38 +1378,31 @@
 \ReaderUse{sec:conclusions}{sec:intro}{g}
 \ReaderUse{sec:conclusions}{sec:intro}{\Dcal_g}
 \ReaderUse{sec:conclusions}{sec:intro}{\psi_g}
-\ReaderUse{sec:conclusions}{sec:intro}{k}
-\ReaderUse{sec:conclusions}{sec:intro}{j}
-\ReaderUse{sec:conclusions}{sec:transfer}{\varepsilon}
-\ReaderSymbol{sec:conclusions}{\lambda}
-  {Pareto tail threshold}{Positive real number}
-  {Large derivative threshold $\lambda>0$ in the conjectured Pareto tail law $\mathbb{P}_{x\in I}(T'>\lambda)\sim c_-(I)\lambda^{-m_-(I)/2}$.}
+\ReaderSymbol{sec:conclusions}{k}
+  {Higher sine-moment order}{Positive integer}
+  {Order $k$ of the higher positive sine moments $B_k(a/c)=\int_0^1 P_{a/c}(t)\sin^{2k}(\pi t)\,\mathrm dt$.}
   {}
   {sec:conclusions}
+\ReaderSymbol{sec:conclusions}{j}
+  {Asymptotic expansion order}{Positive integer}
+  {Index $j\ge 1$ of the $D^{-2j}$ coefficient $C_j(\delta)$ in the all-orders Farey transfer expansion.}
+  {}
+  {sec:conclusions}
+\ReaderUse{sec:conclusions}{sec:transfer}{\varepsilon}
 \ReaderSymbol{sec:conclusions}{C_j}
-  {Higher-order transfer coefficient}{Analytic function of $\delta$}
+  {Higher-order transfer coefficient}{Function of $\delta$}
   {Conjectured coefficient of $D^{-2j}$ in the all-orders Farey transfer expansion, with $C_1(\delta)=-\frac{\pi^2}{18}\delta+O(\delta^2)$.}
   {}
   {sec:conclusions}
 \ReaderAlias{sec:conclusions}{C_j}{C_1}
-\ReaderSymbol{sec:conclusions}{c_-}
-  {Tail distribution constant}{Positive constant}
-  {Leading coefficient in the conjectured weak-$L^{m_-(I)/2}$ tail law for $T'$.}
-  {}
-  {sec:conclusions}
 \ReaderSymbol{sec:conclusions}{B_k}
   {Higher-order sine moment}{Positive real}
-  {Moment $\int_0^1 P_{a/c}(t)\sin^{2k}(\pi t)\,\mathrm dt$ for general extremal Fourier problems.}
+  {Moment $\int_0^1 P_{a/c}(t)\sin^{2k}(\pi t)\,\mathrm dt$ proposed for two-variable renormalization on the Gauss natural extension.}
   {}
   {sec:conclusions}
 \ReaderSymbol{sec:conclusions}{\theta}
   {Modular-inverse rotation angle}{Real angle}
-  {Angle $\theta=\pi p/a$ from Proposition~\ref{prop:fourier-sudler} detected by the moment ratio $B_2/B$.}
-  {}
-  {sec:conclusions}
-\ReaderSymbol{sec:conclusions}{m_\pm}
-  {Left- and right-cusp minimal numerators}{Positive integers}
-  {Combined shorthand for the left- and right-cusp minimal numerators $m_-(I)$ and $m_+(I)$ governing the sharp $L^{m_\pm/2}$ thresholds.}
+  {Angle $\theta=\pi p/a$ detected by the moment ratio $B_2/B$.}
   {}
   {sec:conclusions}
 
@@ -1389,8 +1412,11 @@
 \ReaderUse{app:verification}{paper-start}{a}
 \ReaderUse{app:verification}{paper-start}{p}
 \ReaderUse{app:verification}{paper-start}{\delta}
-\ReaderUse{app:verification}{paper-start}{G}
-\ReaderUse{app:verification}{paper-start}{x}
+\ReaderSymbol{app:verification}{x}
+  {Real parameter}{Real number $\ge 2$}
+  {Real parameter in the $x\downarrow 2^+$ endpoint check for $T$ on $[2,\infty)$ and $R$ on $(2,\infty)$.}
+  {}
+  {app:verification}
 \ReaderUse{app:verification}{paper-start}{R}
 \ReaderUse{app:verification}{paper-start}{Q_*}
 \ReaderUse{app:verification}{sec:intro}{\Lambda}
