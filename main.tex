@@ -42,7 +42,7 @@ Sudler Products, Multiplicative Wilton Theory, and Modular Reciprocity}
 \maketitle
 
 \begin{abstract}
-We prove a global arithmetic regularity theory for the continuous extension $T:[2,\infty)\to[2,\infty)$ of the Lovász theta number of cycle powers, $T(a/c)=\vartheta(C_a^{c-1})$. Although $T$ has dense asymmetric power-law cusps $h^{1\mp 2/a}$ at every rational $a/c>2$, we show that $T$ is a nonlinear multiplicative deformation of Balazard--Martin's divisor Fourier series whose derivative is governed by Wilton's continued-fraction function. The engine is an exact Sudler-product factorization of the cusp coefficient and a uniform $O(a/p^2)$ Farey-neighbor transfer law, which also yields a closed single-Sudler reciprocity formula. Telescoping along convergents decomposes $\log(T'/2)$ into Wilton's function, the Marmi--Moussa--Yoccoz complex Brjuno trace, an odd-zeta jump series, and a globally continuous residual, producing continuous weight-$-1$ $\mathrm{PGL}_2(\Z)$ transformation defects. Consequently, we classify arbitrary-approach differentiability of $T$, prove bi-absolute continuity with sharp local Sobolev thresholds, determine the multifractal spectrum of the complementary pure-jump Sudler staircase, and show that finite derivatives at computable inputs realize every Turing degree $\mathbf d\le\mathbf 0'$.
+We prove a global arithmetic regularity theory for the continuous extension $T:[2,\infty)\to[2,\infty)$ of the Lovász theta number of cycle powers, $T(a/c)=\vartheta(C_a^{c-1})$. Although $T$ has dense asymmetric power-law cusps $h^{1\mp 2/a}$ at every rational $a/c>2$, we show that $T$ is a nonlinear multiplicative deformation of Balazard--Martin's divisor Fourier series whose derivative is governed by Wilton's continued-fraction function. The engine is an exact Sudler-product factorization of the cusp coefficient and a uniform $O(a/p^2)$ Farey-neighbor transfer law, which also yields a closed single-Sudler reciprocity formula. Telescoping along convergents decomposes $\log(T'/2)$ into Wilton's function, the Marmi--Moussa--Yoccoz complex Brjuno trace, an odd-zeta jump series, and a globally continuous residual, producing continuous weight-$-1$ $\mathrm{PGL}_2(\Z)$ transformation defects. Consequently, we classify arbitrary-approach differentiability of $T$, prove bi-absolute continuity with sharp local Sobolev thresholds, exact Pareto derivative tails, and optimal uniform H\"older exponents for both $T$ and $T^{-1}$, determine the multifractal spectrum of the complementary pure-jump Sudler staircase, and show that finite derivatives at computable inputs realize every Turing degree $\mathbf d\le\mathbf 0'$.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Lovász theta; cycle powers; Sudler products; Wilton function; Brjuno function; complex Brjuno function; quantum modular forms; Farey transfer; Sobolev regularity; multifractal analysis; computable analysis.
@@ -217,6 +217,26 @@ Then $T'\in L^s(I)\iff s<m_-(I)/2$, $(T')^{-1}\in L^s(I)\iff s<m_+(I)/2$, and
 \]
 \item[(iii)] At every irrational $x>2$ (including points where $T'(x)=0$, $+\infty$, or fails to exist), $\lim_{h\to 0}\frac{\log|T(x+h)-T(x)|}{\log|h|}=1$; at every reduced rational $a/c>2$, the left and right scaling exponents are $1-2/a$ and $1+2/a$. The Stieltjes measure $\mathrm dT=2G\,\mathrm dt$ is nowhere locally doubling and $T'\notin A_\infty(U)$ on any nonempty open $U\subset(2,\infty)$.
 \item[(iv)] At the endpoint $x=2$, $T(2+h)=2+\frac{\pi^2}{8}h^2+O(h^3)$ and $T^{-1}(2+y)=2+\frac{\sqrt{8y}}{\pi}+O(y)$ as $h,y\downarrow 0^+$, and $T'\in L^p([2,2+\varepsilon])$ for every $p<1/\varepsilon$.
+\item[(v)] At the critical thresholds of~(ii), the derivative and inverse derivative satisfy exact Pareto tail laws: as $\lambda\to\infty$,
+\begin{align*}
+ \operatorname{meas}\{x\in I : T'(x)>\lambda\}
+ &= \bigl(c_-(I) + o(1)\bigr)\,\lambda^{-m_-(I)/2},\\
+ \operatorname{meas}\{x\in I : T'(x)<\lambda^{-1}\}
+ &= \bigl(c_+(I) + o(1)\bigr)\,\lambda^{-m_+(I)/2},\\
+ \operatorname{meas}\{y\in T(I) : (T^{-1})'(y)>\lambda\}
+ &= \left(\frac{m_+(I)}{m_+(I)+2}\,c_+(I) + o(1)\right)\lambda^{-(1+m_+(I)/2)},
+\end{align*}
+with explicit positive constants
+\begin{align*}
+ c_-(I) &:= \sum_{\substack{a/c\in(u,v],\,\gcd(a,c)=1\\ a=m_-(I)}} \frac{\bigl(2G(a/c)\Lambda(-1/a)\bigr)^{a/2}}{c^2},\\
+ c_+(I) &:= \sum_{\substack{a/c\in[u,v),\,\gcd(a,c)=1\\ a=m_+(I)}} \frac{1}{c^2\bigl(2G(a/c)\Lambda(1/a)\bigr)^{a/2}}.
+\end{align*}
+In particular, $T'\in L^{m_-(I)/2,\infty}(I)$ and $(T^{-1})'\in L^{1+m_+(I)/2,\infty}(T(I))$, yielding the optimal uniform H\"older exponents
+\begin{align*}
+ \max\{\alpha\in(0,1]:T\in C^{0,\alpha}(I)\} &= 1 - \frac{2}{m_-(I)},\\
+ \max\{\alpha\in(0,1]:T^{-1}\in C^{0,\alpha}(T(I))\} &= \frac{m_+(I)}{m_+(I)+2}.
+\end{align*}
+Likewise, for every $R>2$, with $m_-([2,R]):=\min\{a:a/c\in(2,R],\,\gcd(a,c)=1\}=2\lceil 1/(R-2)\rceil+1$, we have $\max\{\alpha\in(0,1]:T\in C^{0,\alpha}([2,R])\}=1-2/m_-([2,R])$.
 \end{enumerate}
 \end{theorem}\uses{thm:farey-transfer, thm:wilton-decomp, prop:secant, thm:diff-classification, lem:brjuno-exp}\ReaderCites{CPC, I, II}
 
@@ -524,6 +544,39 @@ On $t\in(0,\min(\frac{a}{4s},\frac12))$, substituting $t=(k+w)^{-1}$ ($k\ge k_0$
 For necessity, at $r=a/c\in(u,v]$ with $a=m_-(I)$,~\eqref{eq:local-cusp} gives $\int_{E_k}T'\asymp 2^{-k(1-2/a)}$ on dyadic left shells $E_k=(r-2^{-k},r-2^{-k-1})$, so H\"older gives $\int_{E_k}(T')^{a/2}\gtrsim 1$ and $T'\notin L^{a/2}(I)$. At $r=a/c\in[u,v)$ with $a=m_+(I)$, $\int_{E_k}T'\asymp 2^{-k(1+2/a)}$ on dyadic right shells, so Jensen for $z\mapsto z^{-s}$ gives $\int_{E_k}(T')^{-s}\gtrsim 2^{k(2s/a-1)}$, which diverges for $s\ge a/2$. Finally, bi-absolute continuity gives $\int_{T(I)}|(T^{-1})'(y)|^s\,\mathrm dy=\int_I (T'(x))^{1-s}\,\mathrm dx<\infty\iff s<1+m_+(I)/2$.
 
 \emph{Parts~(iii)--(iv).} For any irrational $x>2$ and any $M>2$, choose $\delta>0$ so $I=[x-\delta,x+\delta]\subset(2,\infty)$ contains no reduced rational with numerator $\le M$. Then $T',(T')^{-1}\in L^{M/2}(I)$ by~(ii). H\"older on $\int_x^{x+h}T'$ gives $|T(x+h)-T(x)|\le\|T'\|_{L^{M/2}}|h|^{1-2/M}$, and H\"older on $|h|=\int_x^{x+h}(T')^{\frac{M}{M+2}}(T')^{-\frac{M}{M+2}}\,\mathrm dt$ gives $|T(x+h)-T(x)|\ge\|(T')^{-1}\|_{L^{M/2}}^{-1}|h|^{1+2/M}$; letting $M\to\infty$ proves $\lim_{h\to 0}\frac{\log|T(x+h)-T(x)|}{\log|h|}=1$. At every reduced rational $r=a/c>2$,~\eqref{eq:local-cusp} gives $\frac{T(r)-T(r-h)}{T(r+h)-T(r)}\asymp h^{-4/a}\to\infty$, ruling out local doubling and $A_\infty$ on every open interval. For~(iv), $C_{2k+1}^{k-1}\cong\overline{C_{2k+1}}$ has $T(2+1/k)=1+\sec(\frac{\pi}{2k+1})=2+\frac{\pi^2}{8}k^{-2}+O(k^{-3})$; squeezing by monotonicity yields $T(2+h)=2+\frac{\pi^2}{8}h^2+O(h^3)$ and $T^{-1}(2+y)=2+\frac{\sqrt{8y}}{\pi}+O(y)$. For $T'\in L^p([2,2+\varepsilon])$ ($p<1/\varepsilon$), decompose $(2,2+\varepsilon]$ into Gauss cylinders $I_k=[2+\frac{1}{k+1},2+\frac{1}{k}]$ ($k\ge k_0:=\lceil 1/\varepsilon\rceil$) plus a compact remainder inside $(2,\infty)$ handled by~(ii); on $I_k$, $G((2k+1)/k)\asymp k^{-1}$ and $|\mathrm dx/\mathrm dt|\asymp k^{-2}$, so Lemma~\ref{lem:brjuno-exp} gives $\int_{I_k}(T')^p\,\mathrm dx\lesssim k^{-2-p}\int_0^1 \exp(\frac{2p}{2k+1}\Bcal(t))\,\mathrm dt\lesssim k^{-2-p}$ (since $2p/(2k+1)<1$ for $k\ge k_0$), which is summable in $k$.
+
+\emph{Part~(v).} Fix $I=[u,v]\subset(2,\infty)$ and set $a:=m_-(I)\ge 3$. Excise small disjoint left-neighborhoods $(r_i-\delta,r_i]$ of the finitely many reduced rationals $r_i=a/c_i\in(u,v]$ with numerator $a$. Every remaining connected component $J$ of $I\setminus\bigcup_i(r_i-\delta,r_i]$ has $m_-(J)\ge a+1$ (the right side of any $r_i<v$ or of $u$ is a left endpoint, so excluded from $m_-(J)$), whence $T'\in L^{a/2+1/4}(J)$ by~(ii) and Markov's inequality gives $\operatorname{meas}\{x\in I\setminus\bigcup_i(r_i-\delta,r_i]:T'(x)>\lambda\}=O(\lambda^{-a/2-1/4})=o(\lambda^{-a/2})$.
+
+On a single left-neighborhood $(r-\delta,r)$ of $r=a/c$ (parametrized via its odd-length CF expansion by $x=\frac{a+p_{n-1}t}{c+q_{n-1}t}$, $t\in(0,\delta)$, $|\mathrm dx/\mathrm dt|=c^{-2}(1+O_r(t))$), Theorem~\ref{thm:wilton-decomp} and $W(t)=\log(1/t)-tW(\mathcal{G}(t))$ give, with $C_0:=2G(a/c)\Lambda(-1/a)$,
+\[
+ T'(x) = 2G(x) = C_0\,t^{-2/a}\exp\!\left(-\frac{2t}{a+p_{n-1}t}W(\mathcal{G}(t)) + O_r(t\log(1/t))\right).
+\]
+Shrink $\delta$ so that $k_0:=\lfloor 1/\delta\rfloor\ge 2$ and the $O_r(t\log(1/t))$ error is at most $\log 2$ on $(0,\delta)$. Put $t_\lambda:=(C_0/\lambda)^{a/2}\to 0^+$ and fix $\varepsilon\in(0,\frac12)$ and $M>2$. For $t\le(1-\varepsilon)t_\lambda$, the event $T'(x)\le\lambda$ forces $t\Bcal(\mathcal{G}(t))\ge c_\varepsilon>0$ for large $\lambda$, hence $\Bcal(w)\ge c_\varepsilon k$ on each subinterval $t=(k+w)^{-1}$ ($w\in(0,1)$); by Lemma~\ref{lem:brjuno-exp} at $\tau=\frac12$, Markov's inequality bounds the $x$-measure of $\{t\le(1-\varepsilon)t_\lambda:T'(x)\le\lambda\}$ by $O(e^{-c_\varepsilon/(2t_\lambda)}t_\lambda)=o(t_\lambda)$. Likewise, on $((1+\varepsilon)t_\lambda,Mt_\lambda]$, $T'(x)>\lambda$ forces $\Bcal(w)\ge c_\varepsilon'/(Mt_\lambda)$, contributing $o(t_\lambda)$. On $(Mt_\lambda,\delta)$, set $q:=\frac{a+1}{2}$ so that $\frac{2q}{ak}=\frac{a+1}{ak}\le\frac{2}{3}<1$ for all $k\ge k_0\ge 2$. Summing over $k_0\le k\le K:=\lceil(Mt_\lambda)^{-1}\rceil$ and applying Markov's inequality at exponent $q$ with Lemma~\ref{lem:brjuno-exp} at $\tau=\frac23$ gives
+\begin{align*}
+ \operatorname{meas}\{x\in(r-\delta,r): t>Mt_\lambda,\; T'(x)>\lambda\}
+ &\lesssim \lambda^{-q}\sum_{k=k_0}^K k^{2q/a-2}\int_0^1 e^{\frac23\Bcal(w)}\,\mathrm dw\\
+ &\lesssim \lambda^{-q}K^{1/a}
+ \lesssim M^{-1/a}t_\lambda.
+\end{align*}
+Since the shell $((1-\varepsilon)t_\lambda,(1+\varepsilon)t_\lambda]$ has $x$-measure $\frac{2\varepsilon}{c^2}t_\lambda(1+o(1))$, letting $\lambda\to\infty$, then $M\to\infty$, then $\varepsilon\to 0^+$ yields $\operatorname{meas}\{x\in(r-\delta,r):T'(x)>\lambda\}=(c^{-2}C_0^{a/2}+o(1))\lambda^{-a/2}$. Summing over $r_i$ proves the $T'$ Pareto tail.
+
+The $(T')^{-1}$ Pareto tail follows identically on right-neighborhoods $[r_i,r_i+\delta)$ of reduced $r_i=a/c_i\in[u,v)$ with $a=m_+(I)$ (using even-length CF expansions, where $(T'(x))^{-1}=(2G(a/c)\Lambda(1/a))^{-1}t^{-2/a}\exp(-\frac{2t}{a+p_{n-1}t}W(\mathcal{G}(t))+O_r(t\log(1/t)))$). By bi-absolute continuity~(i) and Fubini's theorem, setting $F_+(s):=\operatorname{meas}\{x\in I:T'(x)<s\}=(c_+(I)+o(1))s^{m_+(I)/2}$,
+\begin{align*}
+ \operatorname{meas}\{y\in T(I):(T^{-1})'(y)>\lambda\}
+ &= \int_{\{x\in I:T'(x)<\lambda^{-1}\}} T'(x)\,\mathrm dx
+ = \int_0^{\lambda^{-1}} \bigl(F_+(\lambda^{-1})-F_+(s)\bigr)\,\mathrm ds\\
+ &= \left(c_+(I)\int_0^1(1-\theta^{m_+(I)/2})\,\mathrm d\theta + o(1)\right)\lambda^{-(1+m_+(I)/2)},
+\end{align*}
+where $\int_0^1(1-\theta^{a/2})\,\mathrm d\theta=\frac{a}{a+2}$.
+
+For the uniform H\"older bounds, any nonnegative $f$ on an interval $J$ satisfying $\operatorname{meas}\{t\in J:f(t)>\lambda\}\le K\lambda^{-p}$ for all $\lambda>0$ with $p>1$ obeys, for every $[x,y]\subset J$ of length $\ell=y-x>0$ and $\Lambda:=(K/\ell)^{1/p}$,
+\[
+ \int_x^y f(t)\,\mathrm dt
+ = \int_0^\infty \operatorname{meas}\{t\in[x,y]:f(t)>\lambda\}\,\mathrm d\lambda
+ \le \Lambda\ell + \int_\Lambda^\infty K\lambda^{-p}\,\mathrm d\lambda
+ = \frac{p}{p-1}\,K^{1/p}\,\ell^{1-1/p}.
+\]
+Because the Pareto tails bound the distribution function for large $\lambda$ (and $|J|\le(|J|\lambda_0^p)\lambda^{-p}$ handles $\lambda\le\lambda_0$), applying this inequality to $T'$ on $I$ with $p=m_-(I)/2\ge\frac32$ and to $(T^{-1})'$ on $T(I)$ with $p=1+m_+(I)/2\ge\frac52$ gives $T\in C^{0,1-2/m_-(I)}(I)$ and $T^{-1}\in C^{0,\frac{m_+(I)}{m_+(I)+2}}(T(I))$. Sharpness follows from~\eqref{eq:local-cusp} at a minimal-numerator rational $r=a/c$ ($T(r)-T(r-h)\asymp h^{1-2/a}$ and $T^{-1}(T(r)+\eta)-r\asymp\eta^{\frac{a}{a+2}}$). Finally, for $R>2$, any reduced $a/c\in(2,R]$ satisfies $1\le a-2c\le c(R-2)$, so $c\ge N_R:=\lceil 1/(R-2)\rceil$ and $a\ge 2N_R+1$, attained at $r_*=(2N_R+1)/N_R\in(2,R]$. Choosing $\varepsilon\in(0,\min(R-2,2/m_-([2,R])))$ puts $p:=m_-([2,R])/2<1/\varepsilon$, so $T'\in L^p([2,2+\varepsilon])\subset L^{p,\infty}([2,2+\varepsilon])$ by~(iv) while $T'\in L^{p,\infty}([2+\varepsilon,R])$ since $m_-([2+\varepsilon,R])\ge m_-([2,R])$; the same Lorentz bound gives $T\in C^{0,1-2/m_-([2,R])}([2,R])$, sharp at $r_*$.
 \end{proof}
 
 \section{Large-\texorpdfstring{$n$}{n} Divisor Identification and Computability of Sensitivity}\label{sec:large-n}
@@ -556,12 +609,12 @@ We have shown that the Lov\'asz theta function of cycle powers $T(r)$ is a nonli
 \begin{enumerate}
 \item \emph{Higher regularity of the continuous residual $C(x)$:} Since $S_3(r\pm h)-S_3(r^\pm)=O_r(h^2)$ at every rational $r=a/c$, determining whether the $h\log(1/h)$ terms of $A_{\mathrm{Wilton}}$ and $\frac{K}{\pi}\widetilde H$ cancel at rationals decides whether $C$ is $C^1$ or has dense log-Lipschitz corners.
 \item \emph{Holomorphic extension to $\mathbb{H}$:} On open intervals where $\psi_g$ is real-analytic (e.g.\ for the generators $T_1,S_2$), does the jump-removed $\mathrm{PGL}_2(\Z)$ defect $\Dcal_g Q_*-\psi_g$ admit a holomorphic extension to the upper half-plane (Zagier's strong quantum modularity), or does $C(x)$ represent a genuinely non-analytic modular cohomology class?
-\item \emph{All-orders Farey transfer and exact Pareto tails:} Do the higher-order coefficients $C_j(\delta)$ in
+\item \emph{All-orders Farey transfer:} Do the higher-order coefficients $C_j(\delta)$ in
 \[
  \log\frac{\widetilde G(p/b)}{\widetilde G(a/c)}
  \sim \log\Lambda(\delta) - 2\delta\log D + \sum_{j\ge 1}\frac{C_j(\delta)}{D^{2j}}
 \]
-admit closed Bernoulli/zeta expressions beyond $C_1(\delta)=-\frac{\pi^2}{18}\delta+O(\delta^2)$, and do the sharp $L^{m_\pm/2}$ thresholds of Theorem~\ref{thm:sobolev-ac}(ii) upgrade to exact Pareto tail laws $\mathbb{P}_{x\in I}(T'>\lambda)\sim c_-(I)\lambda^{-m_-(I)/2}$?
+admit closed Bernoulli/zeta expressions beyond $C_1(\delta)=-\frac{\pi^2}{18}\delta+O(\delta^2)$?
 \item \emph{Higher positive moments and natural-extension dynamics:} The second positive moment $B_2(a/c):=\int_0^1 P_{a/c}(t)\sin^4(\pi t)\,\mathrm dt$ satisfies
 \[
  \frac{B_2}{B} = \frac{1}{2}\left(1 + \frac{\sin\varepsilon\cos\theta}{\sin(\theta+\varepsilon)}\right),
@@ -663,8 +716,9 @@ Comm. Math. Phys. 186 (1997), 265--293.
 J. Amer. Math. Soc. 14 (2001), 783--841, \href{https://arxiv.org/abs/math/9912018}{arXiv:math/9912018}.
 
 \bibitem{CPC} T. Rudd,
-\emph{Rational Cusps of Lov\'asz Theta},
-companion manuscript (\texttt{cycle-power-cusps}, 2026).
+\emph{Rational Cusps of Lov\'asz Theta for Powers of Cycles},
+companion manuscript (\texttt{cycle-power-cusps}, December 2026),
+\href{https://doi.org/10.5281/zenodo.25221680}{doi:10.5281/zenodo.25221680}.
 
 \bibitem{Sud64} C. Sudler Jr.,
 \emph{An estimate for a restricted partition function},
